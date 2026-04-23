@@ -380,7 +380,9 @@ function App() {
           className="hero-video-bg"
           autoPlay
           muted
+          loop
           playsInline
+          preload="auto"
           style={{ transition: 'opacity 0.8s ease' }}
           onTimeUpdate={(e) => {
             const video = e.target;
@@ -392,12 +394,10 @@ function App() {
               }
             }
           }}
-          onEnded={(e) => {
-            e.target.currentTime = 0;
-            e.target.play();
-          }}
         >
-          <source src={process.env.PUBLIC_URL + '/images/vid2.MOV'} />
+          <source src={process.env.PUBLIC_URL + '/images/vid2.MOV'} type="video/quicktime" />
+          <source src={process.env.PUBLIC_URL + '/images/vid2.MOV'} type="video/mp4" />
+          Your browser does not support the video tag.
         </video>
         <div className="hero-overlay" aria-hidden="true" />
 

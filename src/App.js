@@ -624,9 +624,9 @@ function App() {
                 <h2 className="modal-product-name">{selectedBouquet.name}</h2>
                 <span className="modal-product-number">{selectedBouquet.number}</span>
                 <div className="modal-price-pill">{selectedBouquet.price}</div>
-                
+
                 <div className="modal-divider" />
-                
+
                 <div className="modal-section">
                   <div className="modal-section-label">Main Flowers</div>
                   <div className="modal-tags">

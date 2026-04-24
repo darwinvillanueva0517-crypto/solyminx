@@ -301,15 +301,6 @@ const bouquets = [
     mainFlowers: ['1 bud Double petal Stargazer lily'],
     fillers: ['Purple Daisy Chrysanthemums', 'Aster'],
   },
-  {
-    id: 34,
-    name: 'Sunflower',
-    number: '',
-    price: '',
-    image: '',
-    mainFlowers: ['Sunflower'],
-    fillers: [],
-  },
 ];
 
 const features = [

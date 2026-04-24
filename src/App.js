@@ -299,7 +299,14 @@ const bouquets = [
     price: '₱399',
     image: process.env.PUBLIC_URL + '/images/Nami Bouquet (7).jfif',
     mainFlowers: ['1 bud Double petal Stargazer lily'],
-    fillers: ['Purple Daisy Chrysanthemums', 'Aster'],
+  {
+    id: 34,
+    name: 'Sunflower',
+    number: '',
+    price: '',
+    image: '',
+    mainFlowers: ['Sunflower'],
+    fillers: [],
   },
 ];
 

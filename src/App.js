@@ -82,7 +82,7 @@ const bouquets = [
     number: 'No. 1',
     price: '₱350',
     image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (1).jfif',
-    mainFlowers: ['1 Pc Pink Ecuadorian Rose', 'Pompom Chrysanthemums'],
+    mainFlowers: ['1 Pc Pink China Rose', 'Pompom Chrysanthemums'],
     fillers: ['Gypsophila', 'Chamomile'],
   },
   {
@@ -100,7 +100,7 @@ const bouquets = [
     number: 'No. 3',
     price: '₱600',
     image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (3).jfif',
-    mainFlowers: ['5 pcs Ecuadorian Rose'],
+    mainFlowers: ['5 pcs China Rose'],
     fillers: ['Gypsophila'],
   },
   {
@@ -109,7 +109,7 @@ const bouquets = [
     number: 'No. 4',
     price: '₱600',
     image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (7).jfif',
-    mainFlowers: ['5 Pcs Blue Ecuadorian Rose'],
+    mainFlowers: ['5 Pcs Blue China Rose'],
     fillers: ['Snapdragon', 'Aster'],
   },
   {
@@ -118,7 +118,7 @@ const bouquets = [
     number: 'No. 5',
     price: '₱600',
     image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (8).jfif',
-    mainFlowers: ['5pcs Red Ecuadorian Rose'],
+    mainFlowers: ['5pcs Red China Rose'],
     fillers: ['Chamomile', 'Snapdragon'],
   },
   {
@@ -136,7 +136,7 @@ const bouquets = [
     number: 'No. 7',
     price: '₱1,200',
     image: process.env.PUBLIC_URL + '/images/Munchkin bouquet (4).jfif',
-    mainFlowers: ['3 Pcs Pink Ecuadorian Rose', '3 Pcs Red Ecuadorian Rose', '3 Pcs Carnation'],
+    mainFlowers: ['3 Pcs Pink China Rose', '3 Pcs Red China Rose', '3 Pcs Carnation'],
     fillers: ['Chamomile', 'Eucalyptus', 'Gypsophila', 'Snapdragon'],
   },
   {
@@ -154,7 +154,7 @@ const bouquets = [
     number: 'No. 9',
     price: '₱1,500',
     image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (6).jfif',
-    mainFlowers: ['4 pcs Ecuadorian Rose'],
+    mainFlowers: ['4 pcs China Rose'],
     fillers: ['Chamomile', 'Green button Chrysanthemums', 'Eucalyptus', 'Snapdragon'],
   },
   {
@@ -416,6 +416,15 @@ function App() {
             <div className="hero-divider-line" />
             <span className="hero-divider-icon">🌸</span>
             <div className="hero-divider-line" />
+          </div>
+
+          {/* Scroll Hint */}
+          <div className="hero-scroll-hint" aria-hidden="true">
+            <span className="scroll-label">Scroll</span>
+            <div className="scroll-arrow-wrap">
+              <div className="scroll-arrow" />
+              <div className="scroll-arrow scroll-arrow-2" />
+            </div>
           </div>
 
         </div>

@@ -204,44 +204,50 @@
 }
 
 .hero-scroll-hint {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-top: 8px;
+  z-index: 3;
+  animation: fadeSlideDown 1s ease 1.2s both;
+  white-space: nowrap;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  animation: fadeSlideDown 1s ease 0.8s both;
-  z-index: 1;
+  gap: 6px;
 }
 
-.hero-scroll-hint span {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
+.scroll-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--text-light);
+  margin-top: 4px;
+}
+
+.scroll-arrow-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
 .scroll-arrow {
-  width: 24px;
-  height: 24px;
-  border-right: 2px solid var(--rose-light);
-  border-bottom: 2px solid var(--rose-light);
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--rose);
+  border-bottom: 2px solid var(--rose);
   transform: rotate(45deg);
-  animation: scrollBounce 1.6s ease-in-out infinite;
+  animation: arrowBounce 1.5s infinite;
 }
 
-@keyframes scrollBounce {
+.scroll-arrow-2 {
+  animation-delay: 0.2s;
+}
 
-  0%,
-  100% {
-    transform: rotate(45deg) translateY(0);
-  }
-
-  50% {
-    transform: rotate(45deg) translateY(5px);
-  }
+@keyframes arrowBounce {
+  0%   { transform: translateY(-6px) rotate(45deg); opacity: 0; }
+  50%  { transform: translateY(0) rotate(45deg);    opacity: 1; }
+  100% { transform: translateY(6px) rotate(45deg);  opacity: 0; }
 }
 
 /* ===== INTRO STRIP ===== */

@@ -335,7 +335,7 @@ function useScrollReveal(dependencies = []) {
     );
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
-  }, dependencies);
+  }, [dependencies]);
 }
 
 function App() {

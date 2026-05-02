@@ -301,6 +301,15 @@ const bouquets = [
     mainFlowers: ['1 bud Double petal Stargazer lily'],
     fillers: ['Purple Daisy Chrysanthemums', 'Aster'],
   },
+  {
+    id: 34,
+    name: 'Spring Thumbelina Bouquet',
+    number: 'No. 1',
+    price: '₱1,000',
+    image: process.env.PUBLIC_URL + '/images/Spring Thumbelina bouquet (1).jfif',
+    mainFlowers: ['5 Pcs Sunflower', '5 Pcs Pink Gerbera', '1 Stem Stargazer Lily'],
+    fillers: ['Yellow Button Chrysanthemums', 'Yellow Malaysian Chrysanthemums', 'Chamomile', 'Alstroemeria'],
+  },
 ];
 
 const features = [

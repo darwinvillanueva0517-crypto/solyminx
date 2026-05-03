@@ -1,6 +1,6 @@
 {
-  "short_name": "Solyminx",
-  "name": "Solyminx Orders",
+  "short_name": "Solyminx Flower Shop",
+  "name": "Solyminx Flower Shop",
   "icons": [
     {
       "src": "favicon.ico",
@@ -11,6 +11,12 @@
       "src": "logo192.png",
       "type": "image/png",
       "sizes": "192x192"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     },
     {
       "src": "logo512.png",

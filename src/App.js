@@ -569,7 +569,7 @@ function App() {
           {/* Column 1: Brand & Socials */}
           <div className="footer-col brand-col">
             <img src={logo} alt="Flower Shop Logo" className="footer-logo" />
-            <h3 className="footer-brand-title">Solyminx</h3>
+            <h3 className="footer-brand-title">Solyminx Flower Shop</h3>
             <p className="footer-brand-desc">
               Elegantly handcrafted bouquets made from the finest blooms, wrapped in warmth and delivered with joy.
             </p>

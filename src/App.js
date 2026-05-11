@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 
-const logo = process.env.PUBLIC_URL + '/images/Logo.png';
+const logo = process.env.PUBLIC_URL + '/1by1 (2) (5).png';
 
 const bouquets = [
   {
@@ -351,6 +351,29 @@ function App() {
   const [sortOrder, setSortOrder] = useState('default');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBouquet, setSelectedBouquet] = useState(null);
+  const [videoLoaded, setVideoLoaded] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const slideshowImages = [
+    process.env.PUBLIC_URL + '/images/Nami Bouquet (2).jfif',      // Nami 2 (UNANG LALABAS)
+    process.env.PUBLIC_URL + '/images/Munchkin Bouquet (5).jfif', // Munchkin 8
+    process.env.PUBLIC_URL + '/images/Munchkin Bouquet (6).jfif', // Munchkin 9
+    process.env.PUBLIC_URL + '/images/Soft Thumbelina Bouquet (4).jfif', // Soft 4
+    process.env.PUBLIC_URL + '/images/Munchkin bouquet (4).jfif', // Munchkin 7
+    process.env.PUBLIC_URL + '/images/Soft Thumbelina bouquet (3).jfif', // Soft 3
+    process.env.PUBLIC_URL + '/images/Veto (4).jfif',             // Veto 4
+    process.env.PUBLIC_URL + '/images/Spring Thumbelina bouquet (1).jfif' // Spring 1
+  ];
+
+  useEffect(() => {
+    if (!videoLoaded) {
+      const interval = setInterval(() => {
+        setCurrentSlide(prev => (prev + 1) % slideshowImages.length);
+      }, 2500);
+      return () => clearInterval(interval);
+    }
+  }, [videoLoaded, slideshowImages.length]);
+
   useScrollReveal([sortOrder, searchQuery]);
 
   const filteredBouquets = bouquets.filter(b => {
@@ -385,14 +408,28 @@ function App() {
 
       {/* ===== HERO ===== */}
       <section className="hero" id="hero">
+        {/* Slideshow while video is loading */}
+        {!videoLoaded && (
+          <div className="hero-slideshow">
+            {slideshowImages.map((img, idx) => (
+              <div
+                key={idx}
+                className={`hero-slide ${idx === currentSlide ? 'active' : ''}`}
+                style={{ backgroundImage: `url("${img}")` }}
+              />
+            ))}
+          </div>
+        )}
+
         <video
-          className="hero-video-bg"
+          className={`hero-video-bg ${videoLoaded ? 'loaded' : ''}`}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          style={{ transition: 'opacity 0.8s ease' }}
+          onCanPlay={() => setVideoLoaded(true)}
+          style={{ transition: 'opacity 1s ease' }}
           onTimeUpdate={(e) => {
             const video = e.target;
             if (video.duration) {
@@ -568,7 +605,7 @@ function App() {
         <div className="footer-layout">
           {/* Column 1: Brand & Socials */}
           <div className="footer-col brand-col">
-            <img src={logo} alt="Flower Shop Logo" className="footer-logo" />
+            <img src={process.env.PUBLIC_URL + '/1by1 (2).png'} alt="Flower Shop Logo" className="footer-logo" />
             <h3 className="footer-brand-title">Solyminx Flower Shop</h3>
             <p className="footer-brand-desc">
               Elegantly handcrafted bouquets made from the finest blooms, wrapped in warmth and delivered with joy.

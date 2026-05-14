@@ -154,7 +154,7 @@ const bouquets = [
     number: 'No. 9',
     price: '₱1,500',
     image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (6).jfif',
-    mainFlowers: ['4 pcs China Rose'],
+    mainFlowers: ['6 pcs China Rose'],
     fillers: ['Chamomile', 'Green button Chrysanthemums', 'Eucalyptus', 'Snapdragon'],
   },
   {

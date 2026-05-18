@@ -177,6 +177,30 @@ const bouquets = [
   },
   {
     id: 20,
+    name: 'Mallows Bouquet',
+    number: 'No. 3',
+    price: '₱1,500',
+    image: process.env.PUBLIC_URL + '/images/Mallows Bouquet (3).jfif',
+    mainFlowers: ['10 pcs Gerbera', '3 pcs Tulips'],
+    fillers: ['Eucalyptus'],
+  },
+  {
+    id: 21,
+    name: 'Matcha Bouquet',
+    number: 'No. 1',
+    price: '₱150 - ₱350',
+    image: process.env.PUBLIC_URL + '/images/Macha Bouquet (1).jfif',
+    mainFlowers: [
+      '10 pcs Bills (₱150) with 1 fresh sunflower',
+      '15 pcs Bills (₱200) with 1 fresh sunflower',
+      '20 pcs Bills (₱250) with 1 fresh sunflower',
+      '25 pcs Bills (₱300) with 1 fresh sunflower',
+      '30 pcs Bills (₱350) with 1 fresh sunflower'
+    ],
+    fillers: ['Matching Matcha Wrap', 'Greenery'],
+  },
+  {
+    id: 22,
     name: 'Mochi Bouquet',
     number: 'No. 1',
     price: '₱250',
@@ -185,7 +209,7 @@ const bouquets = [
     fillers: ['Pink Daisy Chrysanthemum', 'Aster'],
   },
   {
-    id: 21,
+    id: 23,
     name: 'Mochi Bouquet',
     number: 'No. 2',
     price: '₱199',
@@ -194,7 +218,7 @@ const bouquets = [
     fillers: ['Pink Daisy Chrysanthemum', 'Chamomile'],
   },
   {
-    id: 22,
+    id: 24,
     name: 'Mochi Bouquet',
     number: 'No. 3',
     price: '₱500',
@@ -203,7 +227,7 @@ const bouquets = [
     fillers: ['Snapdragon', 'Chamomile'],
   },
   {
-    id: 23,
+    id: 25,
     name: 'Mochi Bouquet',
     number: 'No. 4',
     price: '₱699',
@@ -212,7 +236,7 @@ const bouquets = [
     fillers: ['Alstroemeria'],
   },
   {
-    id: 24,
+    id: 26,
     name: 'Mochi Bouquet',
     number: 'No. 5',
     price: '₱799',
@@ -221,7 +245,7 @@ const bouquets = [
     fillers: ['Aster'],
   },
   {
-    id: 25,
+    id: 27,
     name: 'Mochi Bouquet',
     number: 'No. 6',
     price: '₱999',
@@ -230,7 +254,7 @@ const bouquets = [
     fillers: ['chamomile'],
   },
   {
-    id: 26,
+    id: 28,
     name: 'Nala Bouquet',
     number: 'No. 1',
     price: '₱999',
@@ -239,7 +263,16 @@ const bouquets = [
     fillers: ['chamomile'],
   },
   {
-    id: 27,
+    id: 29,
+    name: 'Nala Bouquet',
+    number: 'No. 2',
+    price: '₱1,500',
+    image: process.env.PUBLIC_URL + '/images/Nala Bouquet (2).jfif',
+    mainFlowers: ['7 Stems Lisianthus'],
+    fillers: ['Chrysanthemums', 'Misty'],
+  },
+  {
+    id: 30,
     name: 'Nami Bouquet',
     number: 'No. 1',
     price: '₱999',
@@ -248,7 +281,7 @@ const bouquets = [
     fillers: ['Purple Daisy Chrysanthemums', 'Green button Chrysanthemums', 'Chamomile'],
   },
   {
-    id: 28,
+    id: 31,
     name: 'Nami Bouquet',
     number: 'No. 2',
     price: '₱1,299',
@@ -257,7 +290,7 @@ const bouquets = [
     fillers: ['aster'],
   },
   {
-    id: 29,
+    id: 32,
     name: 'Nami Bouquet',
     number: 'No. 3',
     price: '₱500',
@@ -266,7 +299,7 @@ const bouquets = [
     fillers: ['Pompom Chrysanthemum'],
   },
   {
-    id: 30,
+    id: 33,
     name: 'Nami Bouquet',
     number: 'No. 4',
     price: '₱500',
@@ -275,7 +308,7 @@ const bouquets = [
     fillers: ['Pink Daisy Chrysanthemum'],
   },
   {
-    id: 31,
+    id: 34,
     name: 'Nami Bouquet',
     number: 'No. 5',
     price: '₱500',
@@ -284,7 +317,7 @@ const bouquets = [
     fillers: ['Purple Daisy Chrysanthemums'],
   },
   {
-    id: 32,
+    id: 35,
     name: 'Nami Bouquet',
     number: 'No. 6',
     price: '₱299',
@@ -293,7 +326,7 @@ const bouquets = [
     fillers: ['Purple Daisy Chrysanthemums'],
   },
   {
-    id: 33,
+    id: 36,
     name: 'Nami Bouquet',
     number: 'No. 7',
     price: '₱399',
@@ -302,7 +335,7 @@ const bouquets = [
     fillers: ['Purple Daisy Chrysanthemums', 'Aster'],
   },
   {
-    id: 34,
+    id: 37,
     name: 'Spring Thumbelina Bouquet',
     number: 'No. 1',
     price: '₱1,000',
@@ -353,6 +386,17 @@ function App() {
   const [selectedBouquet, setSelectedBouquet] = useState(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (!e.target.closest('.custom-select-container')) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
+  }, []);
 
   const slideshowImages = [
     process.env.PUBLIC_URL + '/images/Nami Bouquet (2).jfif',      // Nami 2 (UNANG LALABAS)
@@ -386,8 +430,8 @@ function App() {
 
   const sortedBouquets = [...filteredBouquets].sort((a, b) => {
     if (sortOrder === 'default') return 0;
-    const priceA = Number(a.price.replace(/[^0-9.-]+/g, ""));
-    const priceB = Number(b.price.replace(/[^0-9.-]+/g, ""));
+    const priceA = Number(a.price.split('-')[0].replace(/[^0-9.-]+/g, ""));
+    const priceB = Number(b.price.split('-')[0].replace(/[^0-9.-]+/g, ""));
     return sortOrder === 'lowToHigh' ? priceA - priceB : priceB - priceA;
   });
 
@@ -509,18 +553,58 @@ function App() {
           </div>
 
           <div className="sort-wrapper">
-            <label htmlFor="sort-price">Sort by Price:</label>
-            <div className="custom-select-wrapper">
-              <select
-                id="sort-price"
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value)}
-                className="sort-dropdown"
+            <label>Sort by Price:</label>
+            <div className="custom-select-container">
+              <button
+                className={`custom-select-trigger ${isDropdownOpen ? 'active' : ''}`}
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                aria-haspopup="listbox"
+                aria-expanded={isDropdownOpen}
               >
-                <option value="default">Featured</option>
-                <option value="lowToHigh">Low to High</option>
-                <option value="highToLow">High to Low</option>
-              </select>
+                <span>
+                  {sortOrder === 'default' && 'Featured'}
+                  {sortOrder === 'lowToHigh' && 'Low to High'}
+                  {sortOrder === 'highToLow' && 'High to Low'}
+                </span>
+                <span className="select-arrow-icon">▼</span>
+              </button>
+              {isDropdownOpen && (
+                <ul className="custom-select-options" role="listbox">
+                  <li
+                    className={`custom-select-option ${sortOrder === 'default' ? 'selected' : ''}`}
+                    role="option"
+                    aria-selected={sortOrder === 'default'}
+                    onClick={() => {
+                      setSortOrder('default');
+                      setIsDropdownOpen(false);
+                    }}
+                  >
+                    Featured
+                  </li>
+                  <li
+                    className={`custom-select-option ${sortOrder === 'lowToHigh' ? 'selected' : ''}`}
+                    role="option"
+                    aria-selected={sortOrder === 'lowToHigh'}
+                    onClick={() => {
+                      setSortOrder('lowToHigh');
+                      setIsDropdownOpen(false);
+                    }}
+                  >
+                    Low to High
+                  </li>
+                  <li
+                    className={`custom-select-option ${sortOrder === 'highToLow' ? 'selected' : ''}`}
+                    role="option"
+                    aria-selected={sortOrder === 'highToLow'}
+                    onClick={() => {
+                      setSortOrder('highToLow');
+                      setIsDropdownOpen(false);
+                    }}
+                  >
+                    High to Low
+                  </li>
+                </ul>
+              )}
             </div>
           </div>
         </div>

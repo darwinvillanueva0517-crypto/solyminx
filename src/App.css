@@ -392,8 +392,12 @@
   margin-bottom: 30px;
   gap: 20px;
   flex-wrap: wrap;
-  position: relative;
-  z-index: 100;
+  position: sticky;
+  top: 0px;
+  z-index: 1000;
+  background: var(--cream);
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(192, 84, 106, 0.05);
 }
 
 .search-wrapper {
@@ -1344,19 +1348,25 @@
     -webkit-backdrop-filter: none;
   }
 
-  /* Reduce box-shadow complexity */
+  /* Reduce box-shadow complexity and animations */
   .product-card {
-    box-shadow: 0 4px 18px rgba(60, 20, 20, 0.1);
+    box-shadow: 0 2px 8px rgba(60, 20, 20, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .product-card:hover {
     /* Disable heavy hover transforms on touch — use active instead */
     transform: none;
-    box-shadow: 0 4px 18px rgba(60, 20, 20, 0.1);
+    box-shadow: 0 2px 8px rgba(60, 20, 20, 0.08);
   }
 
   .product-card:active {
     transform: scale(0.98);
+  }
+
+  /* Improve scrolling performance */
+  .products-section {
+    will-change: transform;
   }
 
   /* Disable floating petals completely — they cost GPU frames on mobile */

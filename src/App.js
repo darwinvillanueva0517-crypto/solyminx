@@ -1,430 +1,11 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import { db } from './firebase';
+import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 
 const logo = process.env.PUBLIC_URL + '/1by1 (2) (5).png';
 
-const bouquets = [
-  {
-    id: 1,
-    name: 'Soft Thumbelina Bouquet',
-    number: 'No. 1',
-    price: '₱700',
-    image: process.env.PUBLIC_URL + '/images/Soft Thumbelina Bouquet (1).jfif',
-    mainFlowers: ['1 Stem Stargazer Lily', '1 Pink Gerbera', '1 Pink Carnation'],
-    fillers: ['Pink Daisy Chrysanthemum', 'Gypsophila', 'Chamomile'],
-  },
-  {
-    id: 2,
-    name: 'Soft Thumbelina Bouquet',
-    number: 'No. 2',
-    price: '₱800',
-    image: process.env.PUBLIC_URL + '/images/Soft Thumbelina bouquet (2).jfif',
-    mainFlowers: ['1 Stem Stargazer Lily', '3 Pink China Rose'],
-    fillers: ['Green Button Chrysanthemums', 'Pink Daisy Chrysanthemums', 'Snapdragon', 'Eucalyptus'],
-  },
-  {
-    id: 3,
-    name: 'Soft Thumbelina Bouquet',
-    number: 'No. 3',
-    price: '₱1,300',
-    image: process.env.PUBLIC_URL + '/images/Soft Thumbelina bouquet (3).jfif',
-    mainFlowers: ['1 Stem Double Petal Stargazer Lily', '3 Pink Gerbera', '2 Pink Carnation'],
-    fillers: ['Pink Daisy Chrysanthemum', 'Green Button Chrysanthemum', 'Chamomile', 'Gypsophila', 'Snapdragon'],
-  },
-  {
-    id: 4,
-    name: 'Soft Thumbelina Bouquet',
-    number: 'No. 4',
-    price: '₱1,500',
-    image: process.env.PUBLIC_URL + '/images/Soft Thumbelina Bouquet (4).jfif',
-    mainFlowers: ['1 Stem Double Petal Stargazer Lily', '3 Pink Rose', '3 Pink Carnation', '2 Pink Gerbera'],
-    fillers: ['Green Button Chrysanthemum', 'Pink Daisy Chrysanthemum', 'Snapdragon', 'Chamomile'],
-  },
-  {
-    id: 5,
-    name: 'Veto Bouquet',
-    number: 'No. 1',
-    price: '₱300',
-    image: process.env.PUBLIC_URL + '/images/Veto (2.jfif',
-    mainFlowers: ['3 pcs Sunflower'],
-    fillers: ['Chamomile'],
-  },
-  {
-    id: 6,
-    name: 'Veto Bouquet',
-    number: 'No. 2',
-    price: '₱400',
-    image: process.env.PUBLIC_URL + '/images/Veto (1).jfif',
-    mainFlowers: ['3 pcs Sunflower'],
-    fillers: ['Aster', 'Eucalyptus'],
-  },
-  {
-    id: 7,
-    name: 'Veto Bouquet',
-    number: 'No. 3',
-    price: '₱600',
-    image: process.env.PUBLIC_URL + '/images/Veto (3.jfif',
-    mainFlowers: ['3 pcs Sunflower'],
-    fillers: ['Gypsophila', 'Goldenrod'],
-  },
-  {
-    id: 8,
-    name: 'Veto Bouquet',
-    number: 'No. 4',
-    price: '₱1,000',
-    image: process.env.PUBLIC_URL + '/images/Veto (4).jfif',
-    mainFlowers: ['8 pcs Sunflower'],
-    fillers: ['Aster', 'Golden Rod'],
-  },
-  {
-    id: 9,
-    name: 'Munchkin Bouquet',
-    number: 'No. 1',
-    price: '₱350',
-    image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (1).jfif',
-    mainFlowers: ['1 Pc Pink China Rose', 'Pompom Chrysanthemums'],
-    fillers: ['Gypsophila', 'Chamomile'],
-  },
-  {
-    id: 10,
-    name: 'Munchkin Bouquet',
-    number: 'No. 2',
-    price: '₱500',
-    image: process.env.PUBLIC_URL + '/images/Munchkin bouquet (2).jfif',
-    mainFlowers: ['5 Pcs China Rose'],
-    fillers: ['Aster', 'Alstroemeria'],
-  },
-  {
-    id: 11,
-    name: 'Munchkin Bouquet',
-    number: 'No. 3',
-    price: '₱600',
-    image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (3).jfif',
-    mainFlowers: ['5 pcs China Rose'],
-    fillers: ['Gypsophila'],
-  },
-  {
-    id: 12,
-    name: 'Munchkin Bouquet',
-    number: 'No. 4',
-    price: '₱600',
-    image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (7).jfif',
-    mainFlowers: ['5 Pcs Blue China Rose'],
-    fillers: ['Snapdragon', 'Aster'],
-  },
-  {
-    id: 13,
-    name: 'Munchkin Bouquet',
-    number: 'No. 5',
-    price: '₱600',
-    image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (8).jfif',
-    mainFlowers: ['5pcs Red China Rose'],
-    fillers: ['Chamomile', 'Snapdragon'],
-  },
-  {
-    id: 14,
-    name: 'Munchkin Bouquet',
-    number: 'No. 6',
-    price: '₱600',
-    image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (9).jfif',
-    mainFlowers: ['3 Pcs Pink China Rose', '2 Pc White China Rose'],
-    fillers: ['Eucalyptus', 'Pink Daisy Chrysanthemums'],
-  },
-  {
-    id: 15,
-    name: 'Munchkin Bouquet',
-    number: 'No. 7',
-    price: '₱1,200',
-    image: process.env.PUBLIC_URL + '/images/Munchkin bouquet (4).jfif',
-    mainFlowers: ['3 Pcs Pink China Rose', '3 Pcs Red China Rose', '3 Pcs Carnation'],
-    fillers: ['Chamomile', 'Eucalyptus', 'Gypsophila', 'Snapdragon'],
-  },
-  {
-    id: 16,
-    name: 'Munchkin Bouquet',
-    number: 'No. 8',
-    price: '₱1,500',
-    image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (5).jfif',
-    mainFlowers: ['24 pcs Local Rose', '10 Pcs Carnation'],
-    fillers: ['Gypsophila'],
-  },
-  {
-    id: 17,
-    name: 'Munchkin Bouquet',
-    number: 'No. 9',
-    price: '₱1,500',
-    image: process.env.PUBLIC_URL + '/images/Munchkin Bouquet (6).jfif',
-    mainFlowers: ['6 pcs China Rose'],
-    fillers: ['Chamomile', 'Green button Chrysanthemums', 'Eucalyptus', 'Snapdragon'],
-  },
-  {
-    id: 18,
-    name: 'Mallows Bouquet',
-    number: 'No. 1',
-    price: '₱500',
-    image: process.env.PUBLIC_URL + '/images/Mallows bouquet (1).jfif',
-    mainFlowers: ['10 pcs Gerbera'],
-    fillers: ['Aster'],
-  },
-  {
-    id: 19,
-    name: 'Mallows Bouquet',
-    number: 'No. 2',
-    price: '₱599',
-    image: process.env.PUBLIC_URL + '/images/Mallows Bouquet (2).jfif',
-    mainFlowers: ['10 pcs Gerbera', 'Pompom Chrysanthemums', 'Cluster Carnation'],
-    fillers: ['Aster'],
-  },
-  {
-    id: 20,
-    name: 'Mallows Bouquet',
-    number: 'No. 3',
-    price: '₱1,500',
-    image: process.env.PUBLIC_URL + '/images/Mallows Bouquet (3).jfif',
-    mainFlowers: ['10 pcs Gerbera', '3 pcs Tulips'],
-    fillers: ['Eucalyptus'],
-  },
-  {
-    id: 21,
-    name: 'Matcha Bouquet',
-    number: 'No. 1',
-    price: '₱150 - ₱350',
-    image: process.env.PUBLIC_URL + '/images/Macha Bouquet (1).jfif',
-    mainFlowers: [
-      '10 pcs Bills (₱150) with 1 fresh sunflower',
-      '15 pcs Bills (₱200) with 1 fresh sunflower',
-      '20 pcs Bills (₱250) with 1 fresh sunflower',
-      '25 pcs Bills (₱300) with 1 fresh sunflower',
-      '30 pcs Bills (₱350) with 1 fresh sunflower'
-    ],
-    fillers: ['Matching Matcha Wrap', 'Greenery'],
-  },
-  {
-    id: 22,
-    name: 'Mochi Bouquet',
-    number: 'No. 1',
-    price: '₱250',
-    image: process.env.PUBLIC_URL + '/images/Mochi Bouquet (1).jfif',
-    mainFlowers: ['2 Pcs Carnation'],
-    fillers: ['Pink Daisy Chrysanthemum', 'Aster'],
-  },
-  {
-    id: 23,
-    name: 'Mochi Bouquet',
-    number: 'No. 2',
-    price: '₱199',
-    image: process.env.PUBLIC_URL + '/images/Mochi Bouquet (2).jfif',
-    mainFlowers: ['2 Pcs Carnation'],
-    fillers: ['Pink Daisy Chrysanthemum', 'Chamomile'],
-  },
-  {
-    id: 24,
-    name: 'Mochi Bouquet',
-    number: 'No. 3',
-    price: '₱500',
-    image: process.env.PUBLIC_URL + '/images/Mochi Bouquet (3).jfif',
-    mainFlowers: ['10 Pcs Carnation'],
-    fillers: ['Snapdragon', 'Chamomile'],
-  },
-  {
-    id: 25,
-    name: 'Mochi Bouquet',
-    number: 'No. 4',
-    price: '₱699',
-    image: process.env.PUBLIC_URL + '/images/Mochi Bouquet (4).jfif',
-    mainFlowers: ['10 Pcs Carnation', 'Pompom Chrysanthemum'],
-    fillers: ['Alstroemeria'],
-  },
-  {
-    id: 26,
-    name: 'Mochi Bouquet',
-    number: 'No. 5',
-    price: '₱799',
-    image: process.env.PUBLIC_URL + '/images/Mochi Bouquet (5).jfif',
-    mainFlowers: ['10 Pcs Carnation', '1 Tulip'],
-    fillers: ['Aster'],
-  },
-  {
-    id: 27,
-    name: 'Mochi Bouquet',
-    number: 'No. 6',
-    price: '₱999',
-    image: process.env.PUBLIC_URL + '/images/Mochi bouquet (6).jfif',
-    mainFlowers: ['carnation', 'pompom chrysanthemums'],
-    fillers: ['chamomile'],
-  },
-  {
-    id: 28,
-    name: 'Nala Bouquet',
-    number: 'No. 1',
-    price: '₱999',
-    image: process.env.PUBLIC_URL + '/images/Nala bouquet.jfif',
-    mainFlowers: ['Lisianthus', 'pompom chrysanthemums'],
-    fillers: ['chamomile'],
-  },
-  {
-    id: 29,
-    name: 'Nala Bouquet',
-    number: 'No. 2',
-    price: '₱1,500',
-    image: process.env.PUBLIC_URL + '/images/Nala Bouquet (2).jfif',
-    mainFlowers: ['7 Stems Lisianthus'],
-    fillers: ['Chrysanthemums', 'Misty'],
-  },
-  {
-    id: 30,
-    name: 'Nami Bouquet',
-    number: 'No. 1',
-    price: '₱1,100',
-    image: process.env.PUBLIC_URL + '/images/Nami Bouquet (1).jfif',
-    mainFlowers: ['1 Stem Stargazer lily'],
-    fillers: ['Purple Daisy Chrysanthemums', 'Green button Chrysanthemums', 'Chamomile'],
-  },
-  {
-    id: 31,
-    name: 'Nami Bouquet',
-    number: 'No. 2',
-    price: '₱1,500',
-    image: process.env.PUBLIC_URL + '/images/Nami Bouquet (2).jfif',
-    mainFlowers: ['1 Stem Double Petal Stargazer lily', '3 Pcs Gerbera', 'Cluster Carnation', 'Pompom Chrysanthemums'],
-    fillers: ['aster'],
-  },
-  {
-    id: 32,
-    name: 'Nami Bouquet',
-    number: 'No. 3',
-    price: '₱700',
-    image: process.env.PUBLIC_URL + '/images/Nami Bouquet (3).jfif',
-    mainFlowers: ['2 buds Double petal stargazer lily'],
-    fillers: ['Pompom Chrysanthemum'],
-  },
-  {
-    id: 33,
-    name: 'Nami Bouquet',
-    number: 'No. 4',
-    price: '₱600',
-    image: process.env.PUBLIC_URL + '/images/Nami Bouquet (4).jfif',
-    mainFlowers: ['2 buds Single petal stargazer lily'],
-    fillers: ['Pink Daisy Chrysanthemum'],
-  },
-  {
-    id: 34,
-    name: 'Nami Bouquet',
-    number: 'No. 5',
-    price: '₱700',
-    image: process.env.PUBLIC_URL + '/images/Nami Bouquet (5).jfif',
-    mainFlowers: ['1 Stem Stargazer lily'],
-    fillers: ['Purple Daisy Chrysanthemums'],
-  },
-  {
-    id: 35,
-    name: 'Nami Bouquet',
-    number: 'No. 6',
-    price: '₱400',
-    image: process.env.PUBLIC_URL + '/images/Nami Bouquet (6).jfif',
-    mainFlowers: ['1 bud Stargazer lily'],
-    fillers: ['Purple Daisy Chrysanthemums'],
-  },
-  {
-    id: 36,
-    name: 'Nami Bouquet',
-    number: 'No. 7',
-    price: '₱500',
-    image: process.env.PUBLIC_URL + '/images/Nami Bouquet (7).jfif',
-    mainFlowers: ['1 bud Double petal Stargazer lily'],
-    fillers: ['Purple Daisy Chrysanthemums', 'Aster'],
-  },
-  {
-    id: 37,
-    name: 'Spring Thumbelina Bouquet',
-    number: 'No. 1',
-    price: '₱1,200',
-    image: process.env.PUBLIC_URL + '/images/Spring Thumbelina bouquet (1).jfif',
-    mainFlowers: ['5 Pcs Sunflower', '5 Pcs Pink Gerbera', '1 Stem Stargazer Lily'],
-    fillers: ['Yellow Button Chrysanthemums', 'Yellow Malaysian Chrysanthemums', 'Chamomile', 'Alstroemeria'],
-  },
-  {
-    id: 38,
-    name: 'Nami Bouquet',
-    number: 'No. 8',
-    price: '₱500',
-    image: process.env.PUBLIC_URL + '/images/Nami bouquet (8).jfif',
-    mainFlowers: ['Double petal lily'],
-    fillers: ['Chrysanthemums', 'Aster'],
-  },
-  {
-    id: 39,
-    name: 'Nami Bouquet',
-    number: 'No. 9',
-    price: '₱500',
-    image: process.env.PUBLIC_URL + '/images/Nami bouquet (9).jfif',
-    mainFlowers: ['1 bud stargazer lily', 'Lisianthus'],
-    fillers: ['Gypsophila'],
-  },
-  {
-    id: 40,
-    name: 'Mochi Bouquet',
-    number: 'No. 7',
-    price: '₱1,500',
-    image: process.env.PUBLIC_URL + '/images/Mochi bouquet (7).jfif',
-    mainFlowers: ['Lisianthus', 'Carnation'],
-    fillers: ['Statice', 'Gypsophila', 'Cluster Carnation'],
-  },
-  {
-    id: 41,
-    name: 'Mochi Bouquet',
-    number: 'No. 8',
-    price: '₱1,000',
-    image: process.env.PUBLIC_URL + '/images/Mochi bouquet (8).jfif',
-    mainFlowers: ['Carnation blue', 'Sunlight blue'],
-    fillers: ['Chamomile'],
-  },
-  {
-    id: 42,
-    name: 'Solace Bouquet',
-    number: 'No. 1',
-    price: '₱1,000',
-    image: process.env.PUBLIC_URL + '/images/Solace  Bouquet (1).jfif',
-    mainFlowers: ['Tulip'],
-    fillers: ['Gypsophila', 'Aster'],
-  },
-  {
-    id: 43,
-    name: 'Solace Bouquet',
-    number: 'No. 2',
-    price: '₱600',
-    image: process.env.PUBLIC_URL + '/images/Solace  Bouquet (2).jfif',
-    mainFlowers: ['Tulip'],
-    fillers: [],
-  },
-  {
-    id: 44,
-    name: 'Solace Bouquet',
-    number: 'No. 3',
-    price: '₱1,000',
-    image: process.env.PUBLIC_URL + '/images/Solace  Bouquet (3).jfif',
-    mainFlowers: ['Tulip'],
-    fillers: ['Gypsophila'],
-  },
-  {
-    id: 45,
-    name: 'Solace Bouquet',
-    number: 'No. 4',
-    price: '₱1,800',
-    image: process.env.PUBLIC_URL + '/images/Solace  Bouquet (4).jfif',
-    mainFlowers: ['Tulip'],
-    fillers: ['Gypsophila'],
-  },
-  {
-    id: 46,
-    name: 'Solace Bouquet',
-    number: 'No. 5',
-    price: '₱750',
-    image: process.env.PUBLIC_URL + '/images/Solace  Bouquet (5).jfif',
-    mainFlowers: ['Tulip'],
-    fillers: ['Gypsophila', 'Statice'],
-  },
-];
+const hardcodedBouquets = [];
 
 const features = [
   { icon: '🌸', title: 'Fresh Blooms Daily', desc: 'Every bouquet is assembled with freshly sourced flowers to ensure lasting beauty and fragrance.' },
@@ -462,12 +43,40 @@ function useScrollReveal(dependencies = []) {
 }
 
 function App() {
+  const [bouquets, setBouquets] = useState(hardcodedBouquets);
   const [sortOrder, setSortOrder] = useState('default');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBouquet, setSelectedBouquet] = useState(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    const q = query(collection(db, 'bouquets'));
+    const unsub = onSnapshot(q, (snapshot) => {
+      const dbBouquets = snapshot.docs.map(doc => {
+         const data = doc.data();
+         return {
+           id: doc.id,
+           name: data.name,
+           number: data.number || '',
+           price: data.price,
+           image: data.image,
+           mainFlowers: data.mainFlowers || [],
+           fillers: data.fillers || [],
+           position: data.position ?? 9999,
+           createdAt: data.createdAt || '',
+         };
+      });
+      // Sort by position first, then by createdAt as fallback
+      dbBouquets.sort((a, b) => {
+        if (a.position !== b.position) return a.position - b.position;
+        return a.createdAt > b.createdAt ? -1 : 1;
+      });
+      setBouquets([...dbBouquets, ...hardcodedBouquets]);
+    });
+    return () => unsub();
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -711,7 +320,7 @@ function App() {
 
               <div className="product-card-body">
                 <h3 className="product-name">{bouquet.name}</h3>
-                <span className="product-number">{bouquet.number}</span>
+                <span className="product-number">{bouquet.number || `No. ${index + 1}`}</span>
 
                 <div className="product-divider" />
 
@@ -835,7 +444,7 @@ function App() {
               </div>
               <div className="image-modal-details">
                 <h2 className="modal-product-name">{selectedBouquet.name}</h2>
-                <span className="modal-product-number">{selectedBouquet.number}</span>
+                <span className="modal-product-number">{selectedBouquet.number || `No. ${sortedBouquets.indexOf(selectedBouquet) + 1}`}</span>
                 <div className="modal-price-pill">{selectedBouquet.price}</div>
 
                 <div className="modal-divider" />

@@ -1,21 +1,24 @@
-# Changelog
+# 🌸 Solyminx Brochure - Official Version History & Changelog
 
-All notable changes to this project will be documented in this file.
+Welcome to the official version history and release log for the **Solyminx Flower Brochure**. This document is built to easily track all milestones, bug fixes, feature additions, and UI updates for the public-facing flower catalog.
 
-## [v1.1.0] - 2026-06-02 - Feature & Performance Updates
+---
 
-### Added
-- **New Bouquet Additions to Catalogue (`src/App.js`):**
-  - Added Nami Bouquet (8) and Nami Bouquet (9).
-  - Added Mochi Bouquet (7) and Mochi Bouquet (8).
-  - Added 5 new variations of Solace Bouquet (1 through 5).
+## 📜 Version History
 
-### Changed
-- **Mobile Performance Optimization (`src/App.css`):**
-  - Reduced `box-shadow` complexity on product cards to prevent scroll stuttering ("nag cucut") on mobile devices.
-  - Disabled heavy hover animations for touch devices.
-  - Added `will-change: transform` to `.products-section` to improve scroll rendering.
-- **UI Enhancements (`src/App.css`):**
-  - Made the search bar and sort dropdown (`.controls-container`) sticky to the top so they remain visible while scrolling through the catalogue.
-- **Copy Changes (`src/App.js`):**
-  - Updated the Features section: Replaced "Same-Day Delivery" with "Reliable Delivery" and updated its description text.
+### 🏷️ Solyminx Brochure v1.2.0 (Dynamic Badges & Sale Pricing)
+*   **Release Date:** July 10, 2026
+*   **Key Changes:**
+    *   **Sale Price Engine:** Integrated dynamic sale pricing for the product grid and detail modal. Implemented strikethrough for the original price and a high-contrast red display for the new sale price.
+    *   **Best Seller Badges:** Added a pulsing `🔥 Best Seller` badge overlay on the top-left of the bouquet thumbnail and integrated a persistent `🔥 Best Seller` badge inside the detail modal.
+    *   **Brochure Independence:** Reads the `isBestSeller` flag directly from Firestore `bouquets` collection, avoiding any security rule permission issues.
+
+---
+
+### 🏷️ Solyminx Brochure v1.1.0 (Feature & Performance Updates)
+*   **Release Date:** June 02, 2026
+*   **Key Changes:**
+    *   **New Bouquet Additions:** Added Nami Bouquet (8-9), Mochi Bouquet (7-8), and 5 new variations of Solace Bouquet (1 through 5) to the catalogue.
+    *   **Mobile Performance Optimization:** Reduced `box-shadow` complexity on product cards to prevent scroll stuttering ("nag cucut") on mobile devices. Disabled heavy hover animations for touch devices and added `will-change: transform` to improve scroll rendering.
+    *   **UI Enhancements:** Made the search bar and sort dropdown sticky to the top so they remain visible while scrolling through the catalogue.
+    *   **Copy Changes:** Updated the Features section to replace "Same-Day Delivery" with "Reliable Delivery" and updated its description text.

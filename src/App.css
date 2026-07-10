@@ -612,6 +612,97 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   letter-spacing: 0.02em;
   backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.product-badge-original-price {
+  text-decoration: line-through;
+  font-size: 0.8rem;
+  color: #a0a0a0;
+  font-weight: 500;
+}
+
+.product-badge-sale-price {
+  color: #e11d48;
+  font-weight: 700;
+}
+
+/* Best Seller badge on card image (top-left) */
+.product-badge-bestseller {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: linear-gradient(135deg, #ff6b35 0%, #e11d48 100%);
+  color: white;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 30px;
+  box-shadow: 0 4px 16px rgba(225, 29, 72, 0.4);
+  z-index: 2;
+  animation: pulseBadge 2s ease-in-out infinite;
+}
+
+@keyframes pulseBadge {
+  0%, 100% { box-shadow: 0 4px 16px rgba(225, 29, 72, 0.4); }
+  50% { box-shadow: 0 4px 24px rgba(225, 29, 72, 0.7); }
+}
+
+/* Price pillar sale state */
+.price-pillar-original {
+  text-decoration: line-through;
+  font-size: 0.9rem;
+  opacity: 0.65;
+  margin-right: 6px;
+  font-weight: 500;
+}
+
+.price-pillar-sale {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* Modal best seller badge */
+.modal-bestseller-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: linear-gradient(135deg, #ff6b35 0%, #e11d48 100%);
+  color: white;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 30px;
+  box-shadow: 0 4px 16px rgba(225, 29, 72, 0.45);
+  z-index: 5;
+}
+
+/* Modal sale price pill */
+.modal-price-pill.sale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-price-original {
+  text-decoration: line-through;
+  font-size: 1rem;
+  color: #b0a0a0;
+  font-weight: 500;
+}
+
+.modal-price-sale {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e11d48;
 }
 
 .product-card-body {

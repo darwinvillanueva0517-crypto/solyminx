@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 import { db } from './firebase';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
+import { collection, onSnapshot, query } from 'firebase/firestore';
 
 const logo = process.env.PUBLIC_URL + '/1by1 (2) (5).png';
 
@@ -61,6 +61,8 @@ function App() {
            name: data.name,
            number: data.number || '',
            price: data.price,
+           salePrice: data.salePrice || '',
+           isBestSeller: data.isBestSeller || false,
            image: data.image,
            mainFlowers: data.mainFlowers || [],
            fillers: data.fillers || [],
@@ -310,12 +312,22 @@ function App() {
                 onClick={() => setSelectedBouquet(bouquet)}
                 style={{ cursor: 'pointer' }}
               >
+                {bouquet.isBestSeller && (
+                  <div className="product-badge-bestseller">🔥 Best Seller</div>
+                )}
                 <img
                   src={bouquet.image}
                   alt={`${bouquet.name} ${bouquet.number} — ${bouquet.price}`}
                   loading={index < 6 ? 'eager' : 'lazy'}
                 />
-                <div className="product-badge">{bouquet.price}</div>
+                <div className="product-badge">
+                  {bouquet.salePrice ? (
+                    <>
+                      <span className="product-badge-original-price">{bouquet.price}</span>
+                      <span className="product-badge-sale-price">{bouquet.salePrice}</span>
+                    </>
+                  ) : bouquet.price}
+                </div>
               </div>
 
               <div className="product-card-body">
@@ -342,7 +354,14 @@ function App() {
                   </div>
                 </div>
 
-                <div className="price-pillar">{bouquet.price}</div>
+                <div className="price-pillar">
+                  {bouquet.salePrice ? (
+                    <>
+                      <span className="price-pillar-original">{bouquet.price}</span>
+                      <span className="price-pillar-sale">{bouquet.salePrice}</span>
+                    </>
+                  ) : bouquet.price}
+                </div>
               </div>
             </div>
           ))}
@@ -440,12 +459,22 @@ function App() {
             <button className="image-modal-close" onClick={() => setSelectedBouquet(null)}>✕</button>
             <div className="image-modal-content">
               <div className="image-modal-image-wrap">
+                {selectedBouquet.isBestSeller && (
+                  <div className="modal-bestseller-badge">🔥 Best Seller</div>
+                )}
                 <img src={selectedBouquet.image} alt={selectedBouquet.name} />
               </div>
               <div className="image-modal-details">
                 <h2 className="modal-product-name">{selectedBouquet.name}</h2>
                 <span className="modal-product-number">{selectedBouquet.number || `No. ${sortedBouquets.indexOf(selectedBouquet) + 1}`}</span>
-                <div className="modal-price-pill">{selectedBouquet.price}</div>
+                {selectedBouquet.salePrice ? (
+                  <div className="modal-price-pill sale">
+                    <span className="modal-price-original">{selectedBouquet.price}</span>
+                    <span className="modal-price-sale">{selectedBouquet.salePrice}</span>
+                  </div>
+                ) : (
+                  <div className="modal-price-pill">{selectedBouquet.price}</div>
+                )}
 
                 <div className="modal-divider" />
 

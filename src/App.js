@@ -297,7 +297,7 @@ function App() {
                   </div>
                   <div className="bs-divider" />
                   <p className="bs-flowers">
-                    <strong>Blooms:</strong> {bouquet.mainFlowers.join(', ')}
+                    <strong>Main Flowers:</strong> {bouquet.mainFlowers.join(', ')}
                   </p>
                   <button className="bs-action-btn">
                     View Details

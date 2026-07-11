@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import './App.css';
 import { db } from './firebase';
 import { collection, onSnapshot, query } from 'firebase/firestore';
@@ -44,6 +44,7 @@ function useScrollReveal(dependencies = []) {
 
 function App() {
   const [bouquets, setBouquets] = useState(hardcodedBouquets);
+  const [orders, setOrders] = useState([]);
   const [sortOrder, setSortOrder] = useState('default');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBouquet, setSelectedBouquet] = useState(null);
@@ -86,6 +87,16 @@ function App() {
 
       setBouquets([...dbBouquets, ...hardcodedBouquets]);
     });
+    return () => unsub();
+  }, []);
+
+  // Fetch completed orders to compute best sellers independently
+  useEffect(() => {
+    const q = query(collection(db, 'orders'));
+    const unsub = onSnapshot(q, (snapshot) => {
+      const all = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setOrders(all.filter(o => o.status === 'Completed'));
+    }, () => setOrders([])); // silently fail if no permission
     return () => unsub();
   }, []);
 
@@ -135,6 +146,37 @@ function App() {
     const priceB = Number(b.price.split('-')[0].replace(/[^0-9.-]+/g, ""));
     return sortOrder === 'lowToHigh' ? priceA - priceB : priceB - priceA;
   });
+
+  // Compute best sellers from completed orders (same logic as SolyminxOrders admin)
+  const bestSellers = useMemo(() => {
+    if (orders.length === 0) return bouquets.filter(b => b.isBestSeller).slice(0, 2);
+    const counts = {};
+    orders.forEach(o => {
+      (o.items || []).forEach(item => {
+        const itemName = typeof item === 'string' ? item : (item.name || '');
+        if (itemName) {
+          counts[itemName] = (counts[itemName] || 0) + 1;
+        }
+      });
+    });
+    const top2Names = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 2)
+      .map(e => e[0].toLowerCase().trim());
+
+    // Match to bouquets in catalog
+    const matched = [];
+    top2Names.forEach(name => {
+      const found = bouquets.find(b =>
+        (b.name + ' ' + (b.number || b.computedNumber || '')).toLowerCase().trim() === name ||
+        b.name.toLowerCase().trim() === name
+      );
+      if (found && !matched.find(m => m.id === found.id)) matched.push(found);
+    });
+    // Fallback: if no exact match, use isBestSeller flag
+    if (matched.length === 0) return bouquets.filter(b => b.isBestSeller).slice(0, 2);
+    return matched.slice(0, 2);
+  }, [orders, bouquets]);
 
   return (
     <div className="brochure">
@@ -227,6 +269,55 @@ function App() {
           "Nature spends months perfecting a single bloom — we take those fleeting moments of beauty and wrap them into memories that last a lifetime."
         </p>
       </div>
+
+      {/* ===== BEST SELLERS ===== */}
+      {bestSellers.length > 0 && (
+        <section className="best-sellers-section reveal" id="best-sellers">
+          <div className="bs-header">
+            <span className="bs-label">Highly Recommended</span>
+            <h2 className="bs-title">Our <em>Best Sellers</em></h2>
+            <p className="bs-desc">
+              The most loved arrangements by our beautiful customers. Handpicked for perfection.
+            </p>
+          </div>
+          <div className="bs-grid">
+            {bestSellers.map((bouquet, index) => (
+              <div 
+                key={bouquet.id} 
+                className={`bs-card reveal reveal-delay-${index + 1}`}
+                onClick={() => setSelectedBouquet(bouquet)}
+              >
+                <div className="bs-image-wrap">
+                  <div className="bs-badge">🔥 Best Seller</div>
+                  <img src={bouquet.image} alt={bouquet.name} />
+                </div>
+                <div className="bs-info">
+                  <div className="bs-info-header">
+                    <h3 className="bs-name">{bouquet.name} {bouquet.number || bouquet.computedNumber}</h3>
+                    <div className="bs-price-box">
+                      {bouquet.salePrice ? (
+                        <>
+                          <span className="bs-price-original">{bouquet.price}</span>
+                          <span className="bs-price-sale">{bouquet.salePrice}</span>
+                        </>
+                      ) : (
+                        <span className="bs-price-regular">{bouquet.price}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="bs-divider" />
+                  <p className="bs-flowers">
+                    <strong>Blooms:</strong> {bouquet.mainFlowers.join(', ')}
+                  </p>
+                  <button className="bs-action-btn">
+                    View Details
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ===== PRODUCTS ===== */}
       <section className="products-section" id="collection">

@@ -75,6 +75,15 @@ function App() {
         if (a.position !== b.position) return a.position - b.position;
         return a.createdAt > b.createdAt ? -1 : 1;
       });
+
+      // Compute dynamic variant numbers for items without an explicit number
+      const nameCounts = {};
+      dbBouquets.forEach(b => {
+        if (!nameCounts[b.name]) nameCounts[b.name] = 0;
+        nameCounts[b.name]++;
+        b.computedNumber = nameCounts[b.name];
+      });
+
       setBouquets([...dbBouquets, ...hardcodedBouquets]);
     });
     return () => unsub();
@@ -332,7 +341,7 @@ function App() {
 
               <div className="product-card-body">
                 <h3 className="product-name">{bouquet.name}</h3>
-                <span className="product-number">{bouquet.number || `No. ${index + 1}`}</span>
+                <span className="product-number">{bouquet.number || bouquet.computedNumber}</span>
 
                 <div className="product-divider" />
 
@@ -466,7 +475,7 @@ function App() {
               </div>
               <div className="image-modal-details">
                 <h2 className="modal-product-name">{selectedBouquet.name}</h2>
-                <span className="modal-product-number">{selectedBouquet.number || `No. ${sortedBouquets.indexOf(selectedBouquet) + 1}`}</span>
+                <span className="modal-product-number">{selectedBouquet.number || selectedBouquet.computedNumber}</span>
                 {selectedBouquet.salePrice ? (
                   <div className="modal-price-pill sale">
                     <span className="modal-price-original">{selectedBouquet.price}</span>

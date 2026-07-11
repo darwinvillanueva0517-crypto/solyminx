@@ -340,8 +340,7 @@ function App() {
               </div>
 
               <div className="product-card-body">
-                <h3 className="product-name">{bouquet.name}</h3>
-                <span className="product-number">{bouquet.number || bouquet.computedNumber}</span>
+                <h3 className="product-name">{bouquet.name} {bouquet.number || bouquet.computedNumber}</h3>
 
                 <div className="product-divider" />
 
@@ -474,8 +473,7 @@ function App() {
                 <img src={selectedBouquet.image} alt={selectedBouquet.name} />
               </div>
               <div className="image-modal-details">
-                <h2 className="modal-product-name">{selectedBouquet.name}</h2>
-                <span className="modal-product-number">{selectedBouquet.number || selectedBouquet.computedNumber}</span>
+                <h2 className="modal-product-name">{selectedBouquet.name} {selectedBouquet.number || selectedBouquet.computedNumber}</h2>
                 {selectedBouquet.salePrice ? (
                   <div className="modal-price-pill sale">
                     <span className="modal-price-original">{selectedBouquet.price}</span>

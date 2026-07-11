@@ -174,8 +174,37 @@ function App() {
       if (found && !matched.find(m => m.id === found.id)) matched.push(found);
     });
     // Fallback: if no exact match, use isBestSeller flag
-    if (matched.length === 0) return bouquets.filter(b => b.isBestSeller).slice(0, 2);
-    return matched.slice(0, 2);
+    let result = matched;
+    if (result.length === 0) {
+      result = bouquets.filter(b => b.isBestSeller);
+    }
+    
+    // Final Fallback: If flags still aren't synced from admin, default to popular options so the section always appears
+    if (result.length < 2 && bouquets.length > 0) {
+      const defaultSellers = bouquets.filter(b => 
+        (b.name && b.name.toLowerCase().includes('nami')) || 
+        (b.name && b.name.toLowerCase().includes('thumbelina')) ||
+        (b.name && b.name.toLowerCase().includes('sunflower'))
+      );
+      
+      // Combine whatever we have so far with the defaults, avoiding duplicates
+      const finalResult = [...result];
+      for (const def of defaultSellers) {
+        if (!finalResult.find(r => r.id === def.id)) {
+          finalResult.push(def);
+        }
+        if (finalResult.length >= 2) break;
+      }
+      
+      // Ultimate fallback: just pick the first two in the catalog
+      if (finalResult.length < 2 && bouquets.length >= 2) {
+        finalResult.push(...bouquets.filter(b => !finalResult.find(r => r.id === b.id)).slice(0, 2 - finalResult.length));
+      }
+      
+      return finalResult.slice(0, 2);
+    }
+    
+    return result.slice(0, 2);
   }, [orders, bouquets]);
 
   return (

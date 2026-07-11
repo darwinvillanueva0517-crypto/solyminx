@@ -6,6 +6,15 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 
 ## 📜 Version History
 
+### 🏷️ Solyminx Brochure v1.2.1 (Catalog UI Refinements & Auto-Numbering)
+*   **Release Date:** July 11, 2026
+*   **Key Changes:**
+    *   **Combined Title & Variant Number:** Merged the bouquet variant number directly into the main title (e.g., "Nami Bouquet 7") and wrapped the entire text within the signature light pink pill enclosure.
+    *   **Smart Auto-Numbering Engine:** Fixed an issue where the catalog fallback assigned a continuous global array index. The engine now calculates the sequence specifically per bouquet name, and the "No." prefix has been removed.
+
+---
+
+
 ### 🏷️ Solyminx Brochure v1.2.0 (Dynamic Badges & Sale Pricing)
 *   **Release Date:** July 10, 2026
 *   **Key Changes:**

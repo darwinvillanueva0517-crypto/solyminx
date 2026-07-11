@@ -752,7 +752,65 @@
   }
   .bs-image-wrap {
     flex: 0 0 auto;
-    height: 300px;
+    height: 200px;
+  }
+  .bs-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .best-sellers-section {
+    padding: 60px 16px 0;
+  }
+  .bs-header {
+    margin-bottom: 28px;
+  }
+  .bs-info {
+    padding: 14px 14px 18px;
+  }
+  .bs-info-header {
+    margin-bottom: 10px;
+  }
+  .bs-name {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  .bs-price-regular,
+  .bs-price-sale {
+    font-size: 1rem;
+  }
+  .bs-price-original {
+    font-size: 0.75rem;
+  }
+  .bs-flowers {
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .bs-action-btn {
+    width: 100%;
+    text-align: center;
+    align-self: stretch;
+    padding: 9px 12px;
+    font-size: 0.75rem;
+  }
+  .bs-badge {
+    font-size: 0.6rem;
+    padding: 5px 10px;
+    top: 10px;
+    left: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bs-image-wrap {
+    height: 170px;
+  }
+  .bs-name {
+    font-size: 0.88rem;
+  }
+  .bs-grid {
+    gap: 12px;
   }
 }
 

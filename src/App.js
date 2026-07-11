@@ -45,8 +45,8 @@ function useScrollReveal(dependencies = []) {
 // 🌟 EDIT THIS ARRAY TO MANUALLY CHANGE THE BEST SELLERS 🌟
 // Just type the name of the bouquets you want to feature here.
 const MANUAL_BEST_SELLERS = [
-  "Soft Thumbelina",
-  "Nami"
+  "Soft Thumbelina (2)",
+  "Nami (4)"
 ];
 
 function App() {
@@ -149,9 +149,12 @@ function App() {
     
     MANUAL_BEST_SELLERS.forEach(manualName => {
       // Find the first bouquet that matches this name (ignoring case)
-      const found = bouquets.find(b => 
-        b.name && b.name.toLowerCase().includes(manualName.toLowerCase())
-      );
+      const found = bouquets.find(b => {
+        const combinedName = (b.name + ' ' + (b.number || b.computedNumber || '')).toLowerCase().trim();
+        const baseName = (b.name || '').toLowerCase().trim();
+        const searchTarget = manualName.toLowerCase().trim();
+        return combinedName.includes(searchTarget) || baseName === searchTarget;
+      });
       if (found && !results.find(r => r.id === found.id)) {
         results.push(found);
       }

@@ -45,8 +45,8 @@ function useScrollReveal(dependencies = []) {
 // 🌟 EDIT THIS ARRAY TO MANUALLY CHANGE THE BEST SELLERS 🌟
 // Just type the name of the bouquets you want to feature here.
 const MANUAL_BEST_SELLERS = [
-  "Soft Thumbelina (2)",
-  "Nami (4)"
+  "Soft Thumbelina 2",
+  "Nami 4"
 ];
 
 function App() {

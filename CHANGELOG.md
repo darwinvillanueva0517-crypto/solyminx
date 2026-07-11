@@ -9,7 +9,8 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 ### 🏷️ Solyminx Brochure v1.2.2 (Best Sellers Showcase Section)
 *   **Release Date:** July 11, 2026
 *   **Key Changes:**
-    *   **Best Sellers Section:** Added a dedicated "Our Best Sellers" section between the Intro Strip and the main catalog. Displays up to 2 best-selling bouquets (from those flagged `isBestSeller: true` in Firestore) in a premium horizontal card layout with photo, name, price, and bloom details.
+    *   **Best Sellers Section:** Added a dedicated "Our Best Sellers" section between the Intro Strip and the main catalog. Displays up to 2 best-selling bouquets (configured manually via the `MANUAL_BEST_SELLERS` array in App.js) in a premium horizontal card layout with photo, name, price, and bloom details.
+    *   **Manual Control:** Replaced automatic ranking logic with a hardcoded array to give full manual control over which bouquets are featured.
     *   **Interactive Cards:** Clicking a Best Seller card opens the full product detail modal, consistent with the rest of the catalog.
     *   **Visual Design:** Cards feature a pulsing 🔥 badge, hover lift animation, image zoom on hover, and a "View Details" button. Responsive — stacks vertically on mobile.
 

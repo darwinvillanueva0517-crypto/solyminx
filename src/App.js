@@ -42,9 +42,15 @@ function useScrollReveal(dependencies = []) {
   }, [dependencies]);
 }
 
+// 🌟 EDIT THIS ARRAY TO MANUALLY CHANGE THE BEST SELLERS 🌟
+// Just type the name of the bouquets you want to feature here.
+const MANUAL_BEST_SELLERS = [
+  "Soft Thumbelina",
+  "Nami"
+];
+
 function App() {
   const [bouquets, setBouquets] = useState(hardcodedBouquets);
-  const [orders, setOrders] = useState([]);
   const [sortOrder, setSortOrder] = useState('default');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBouquet, setSelectedBouquet] = useState(null);
@@ -87,16 +93,6 @@ function App() {
 
       setBouquets([...dbBouquets, ...hardcodedBouquets]);
     });
-    return () => unsub();
-  }, []);
-
-  // Fetch completed orders to compute best sellers independently
-  useEffect(() => {
-    const q = query(collection(db, 'orders'));
-    const unsub = onSnapshot(q, (snapshot) => {
-      const all = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      setOrders(all.filter(o => o.status === 'Completed'));
-    }, () => setOrders([])); // silently fail if no permission
     return () => unsub();
   }, []);
 
@@ -147,65 +143,27 @@ function App() {
     return sortOrder === 'lowToHigh' ? priceA - priceB : priceB - priceA;
   });
 
-  // Compute best sellers from completed orders (same logic as SolyminxOrders admin)
+  // Manually compute best sellers based on the MANUAL_BEST_SELLERS array above
   const bestSellers = useMemo(() => {
-    if (orders.length === 0) return bouquets.filter(b => b.isBestSeller).slice(0, 2);
-    const counts = {};
-    orders.forEach(o => {
-      (o.items || []).forEach(item => {
-        const itemName = typeof item === 'string' ? item : (item.name || '');
-        if (itemName) {
-          counts[itemName] = (counts[itemName] || 0) + 1;
-        }
-      });
+    const results = [];
+    
+    MANUAL_BEST_SELLERS.forEach(manualName => {
+      // Find the first bouquet that matches this name (ignoring case)
+      const found = bouquets.find(b => 
+        b.name && b.name.toLowerCase().includes(manualName.toLowerCase())
+      );
+      if (found && !results.find(r => r.id === found.id)) {
+        results.push(found);
+      }
     });
-    const top2Names = Object.entries(counts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 2)
-      .map(e => e[0].toLowerCase().trim());
 
-    // Match to bouquets in catalog
-    const matched = [];
-    top2Names.forEach(name => {
-      const found = bouquets.find(b =>
-        (b.name + ' ' + (b.number || b.computedNumber || '')).toLowerCase().trim() === name ||
-        b.name.toLowerCase().trim() === name
-      );
-      if (found && !matched.find(m => m.id === found.id)) matched.push(found);
-    });
-    // Fallback: if no exact match, use isBestSeller flag
-    let result = matched;
-    if (result.length === 0) {
-      result = bouquets.filter(b => b.isBestSeller);
+    // Fallback if the user typed a name wrong, just show the first 2 bouquets
+    if (results.length === 0 && bouquets.length >= 2) {
+      return bouquets.slice(0, 2);
     }
     
-    // Final Fallback: If flags still aren't synced from admin, default to popular options so the section always appears
-    if (result.length < 2 && bouquets.length > 0) {
-      const defaultSellers = bouquets.filter(b => 
-        (b.name && b.name.toLowerCase().includes('nami')) || 
-        (b.name && b.name.toLowerCase().includes('thumbelina')) ||
-        (b.name && b.name.toLowerCase().includes('sunflower'))
-      );
-      
-      // Combine whatever we have so far with the defaults, avoiding duplicates
-      const finalResult = [...result];
-      for (const def of defaultSellers) {
-        if (!finalResult.find(r => r.id === def.id)) {
-          finalResult.push(def);
-        }
-        if (finalResult.length >= 2) break;
-      }
-      
-      // Ultimate fallback: just pick the first two in the catalog
-      if (finalResult.length < 2 && bouquets.length >= 2) {
-        finalResult.push(...bouquets.filter(b => !finalResult.find(r => r.id === b.id)).slice(0, 2 - finalResult.length));
-      }
-      
-      return finalResult.slice(0, 2);
-    }
-    
-    return result.slice(0, 2);
-  }, [orders, bouquets]);
+    return results.slice(0, 2);
+  }, [bouquets]);
 
   return (
     <div className="brochure">

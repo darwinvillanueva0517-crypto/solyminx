@@ -2132,67 +2132,79 @@
 }
 
 /* ============================================================
-   🚫 NOT AVAILABLE / SOLD OUT STYLES
+   🚫 NOT AVAILABLE / SOLD OUT - PROMINENT CENTER OVERLAY
    ============================================================ */
 .product-card-blocking-overlay,
 .bs-card-blocking-overlay {
   position: absolute;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.42);
-  backdrop-filter: blur(1.5px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 8;
   pointer-events: none;
 }
 
 .product-card-blocking-banner,
 .bs-card-blocking-banner {
-  background: linear-gradient(135deg, #dc2626, #b91c1c);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 900;
-  padding: 8px 18px;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border: 2px solid rgba(255, 255, 255, 0.95);
-  transform: rotate(-5deg);
-  animation: floatPetal 3s ease-in-out infinite alternate;
+  background: linear-gradient(135deg, #dc2626, #991b1b) !important;
+  color: #ffffff !important;
+  font-size: 0.95rem !important;
+  font-weight: 900 !important;
+  padding: 10px 22px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 2.5px rgba(255, 255, 255, 0.95) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  transform: rotate(-6deg);
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  white-space: nowrap !important;
 }
 
 .modal-unavailable-overlay-block {
   position: absolute;
   inset: 0;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(15, 23, 42, 0.48);
   backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 4;
+  z-index: 8;
   pointer-events: none;
 }
 
 .modal-unavailable-stamp {
   background: linear-gradient(135deg, #dc2626, #991b1b);
   color: #ffffff;
-  padding: 12px 28px;
+  padding: 14px 30px;
   border-radius: 18px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(255, 255, 255, 0.95);
   display: flex;
   align-items: center;
   gap: 14px;
   transform: rotate(-3deg);
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 .modal-unavailable-stamp .stamp-icon {
-  font-size: 2rem;
+  font-size: 2.2rem;
 }
 
 .modal-unavailable-stamp .stamp-main {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 900;
   letter-spacing: 0.08em;
 }
@@ -2218,7 +2230,7 @@
   box-shadow: 0 4px 14px rgba(239, 68, 68, 0.45);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  z-index: 3;
+  z-index: 9;
 }
 
 .product-card.is-unavailable {

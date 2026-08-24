@@ -6,6 +6,15 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 
 ## 📜 Version History
 
+### 🏷️ Solyminx Brochure v1.2.3 (Stock Availability & Sold Out Overlays)
+*   **Release Date:** August 25, 2026
+*   **Key Changes:**
+    *   **Real-Time Stock Availability Sync:** Seamlessly reads the `isAvailable` status from the shared Firestore `bouquets` collection.
+    *   **Bold Blocking Ribbon Banners:** Out of stock bouquets on the Collection Grid and Best Sellers display an eye-catching, glowing red `🚫 NOT AVAILABLE` ribbon banner with softly dimmed photos.
+    *   **Product Detail Modal Unavailable Stamp:** Added a prominent `🚫 NOT AVAILABLE / CURRENTLY OUT OF STOCK` frosted center stamp overlay and warning tag on the detail modal for sold-out items while still letting customers view the bouquet stems and fillers.
+
+---
+
 ### 🏷️ Solyminx Brochure v1.2.2 (Best Sellers Showcase Section)
 *   **Release Date:** July 11, 2026
 *   **Key Changes:**

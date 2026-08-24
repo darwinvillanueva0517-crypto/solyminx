@@ -70,6 +70,7 @@ function App() {
            price: data.price,
            salePrice: data.salePrice || '',
            isBestSeller: data.isBestSeller || false,
+           isAvailable: data.isAvailable !== false && !data.isSoldOut,
            image: data.image,
            mainFlowers: data.mainFlowers || [],
            fillers: data.fillers || [],
@@ -278,8 +279,19 @@ function App() {
                 onClick={() => setSelectedBouquet(bouquet)}
               >
                 <div className="bs-image-wrap">
-                  <div className="bs-badge">🔥 Best Seller</div>
-                  <img src={bouquet.image} alt={bouquet.name} />
+                  {bouquet.isBestSeller && (
+                    <div className="bs-badge">🔥 Best Seller</div>
+                  )}
+                  {!bouquet.isAvailable && (
+                    <div className="bs-card-blocking-overlay">
+                      <div className="bs-card-blocking-banner">🚫 NOT AVAILABLE</div>
+                    </div>
+                  )}
+                  <img
+                    src={bouquet.image}
+                    alt={bouquet.name}
+                    style={{ filter: !bouquet.isAvailable ? 'grayscale(45%) brightness(0.72)' : 'none' }}
+                  />
                 </div>
                 <div className="bs-info">
                   <div className="bs-info-header">
@@ -395,7 +407,7 @@ function App() {
           {sortedBouquets.map((bouquet, index) => (
             <div
               key={bouquet.id}
-              className="product-card"
+              className={`product-card ${!bouquet.isAvailable ? 'is-unavailable' : ''}`}
             >
               <div
                 className="product-card-image-wrap"
@@ -405,10 +417,16 @@ function App() {
                 {bouquet.isBestSeller && (
                   <div className="product-badge-bestseller">🔥 Best Seller</div>
                 )}
+                {!bouquet.isAvailable && (
+                  <div className="product-card-blocking-overlay">
+                    <div className="product-card-blocking-banner">🚫 NOT AVAILABLE</div>
+                  </div>
+                )}
                 <img
                   src={bouquet.image}
                   alt={`${bouquet.name} ${bouquet.number} — ${bouquet.price}`}
                   loading={index < 6 ? 'eager' : 'lazy'}
+                  style={{ filter: !bouquet.isAvailable ? 'grayscale(45%) brightness(0.72)' : 'none' }}
                 />
                 <div className="product-badge">
                   {bouquet.salePrice ? (
@@ -547,14 +565,38 @@ function App() {
           <div className="image-modal-container" onClick={(e) => e.stopPropagation()}>
             <button className="image-modal-close" onClick={() => setSelectedBouquet(null)}>✕</button>
             <div className="image-modal-content">
-              <div className="image-modal-image-wrap">
+              <div className="image-modal-image-wrap" style={{ position: 'relative' }}>
                 {selectedBouquet.isBestSeller && (
                   <div className="modal-bestseller-badge">🔥 Best Seller</div>
                 )}
-                <img src={selectedBouquet.image} alt={selectedBouquet.name} />
+                {!selectedBouquet.isAvailable && (
+                  <div className="modal-unavailable-overlay-block">
+                    <div className="modal-unavailable-stamp">
+                      <span className="stamp-icon">🚫</span>
+                      <div className="stamp-text">
+                        <div className="stamp-main">NOT AVAILABLE</div>
+                        <div className="stamp-sub">CURRENTLY OUT OF STOCK</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <img
+                  src={selectedBouquet.image}
+                  alt={selectedBouquet.name}
+                  style={{ filter: !selectedBouquet.isAvailable ? 'grayscale(45%) brightness(0.7)' : 'none' }}
+                />
               </div>
               <div className="image-modal-details">
-                <h2 className="modal-product-name">{selectedBouquet.name} {selectedBouquet.number || selectedBouquet.computedNumber}</h2>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                  <h2 className="modal-product-name" style={{ margin: 0 }}>
+                    {selectedBouquet.name} {selectedBouquet.number || selectedBouquet.computedNumber}
+                  </h2>
+                  {!selectedBouquet.isAvailable && (
+                    <span className="modal-unavailable-tag">
+                      🚫 Sold Out / Not Available
+                    </span>
+                  )}
+                </div>
                 {selectedBouquet.salePrice ? (
                   <div className="modal-price-pill sale">
                     <span className="modal-price-original">{selectedBouquet.price}</span>

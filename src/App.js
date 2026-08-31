@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import './App.css';
 import { db } from './firebase';
-import { collection, onSnapshot, query } from 'firebase/firestore';
+import { collection, onSnapshot, query, doc } from 'firebase/firestore';
 
 const logo = process.env.PUBLIC_URL + '/1by1 (2) (5).png';
 
@@ -26,6 +26,7 @@ const petalData = [
 
 function useScrollReveal(dependencies = []) {
   useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
     const elements = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver(
       (entries) => {
@@ -49,6 +50,120 @@ const MANUAL_BEST_SELLERS = [
   "Nami Bouquet 4"
 ];
 
+function CatalogMaintenanceView({ status }) {
+  return (
+    <div className="maintenance-page-wrapper">
+      {/* Floating petal background */}
+      <div className="petal-decoration" aria-hidden="true">
+        {petalData.map((p, i) => (
+          <span
+            key={i}
+            className="floating-petal"
+            style={{ left: p.left, animationDelay: p.delay, animationDuration: p.duration }}
+          >
+            {p.char}
+          </span>
+        ))}
+      </div>
+
+      <div className="maintenance-ambient-glow glow-1" />
+      <div className="maintenance-ambient-glow glow-2" />
+
+      <main className="maintenance-card-container">
+        {/* Solyminx Glowing Brand Header */}
+        <div className="maintenance-logo-wrap">
+          <div className="maintenance-logo-halo" />
+          <img src={logo} alt="Solyminx Floral Studio" className="maintenance-logo-img" />
+        </div>
+
+        {/* Status Badge */}
+        <div className="maintenance-badge">
+          <span className="maintenance-badge-icon">🌸</span>
+          <span>Catalog Under Maintenance</span>
+          <span className="maintenance-badge-sparkle">✨</span>
+        </div>
+
+        {/* Headlines */}
+        <h1 className="maintenance-title">
+          {status.title || "We're Refreshing Our Blooms!"}
+        </h1>
+
+        <p className="maintenance-desc">
+          {status.message || "We are currently updating our flower catalog with fresh new arrangements and stock. We'll be back shortly!"}
+        </p>
+
+        {/* Elegant Divider */}
+        <div className="maintenance-divider">
+          <div className="maintenance-line" />
+          <span className="maintenance-flower-symbol">🌷</span>
+          <div className="maintenance-line" />
+        </div>
+
+        {/* Direct Inquiries & Socials */}
+        <div className="maintenance-actions-section">
+          <p className="maintenance-actions-note">
+            Need an urgent bouquet or custom floral order? You can still message us directly!
+          </p>
+
+          <div className="maintenance-btn-grid">
+            <a
+              href="https://www.facebook.com/profile.php?id=61563663364615"
+              target="_blank"
+              rel="noreferrer"
+              className="maintenance-btn maintenance-btn-fb"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+              </svg>
+              <span>Chat / Order on Facebook</span>
+            </a>
+
+            <a
+              href="https://www.tiktok.com/@solyminx"
+              target="_blank"
+              rel="noreferrer"
+              className="maintenance-btn maintenance-btn-tiktok"
+            >
+              <svg viewBox="0 0 448 512" width="20" height="20" fill="currentColor">
+                <path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31v89.89a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z" />
+              </svg>
+              <span>Follow us on TikTok</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Store Highlights Card */}
+        <div className="maintenance-info-bar">
+          <div className="maintenance-info-item">
+            <span className="info-icon">📍</span>
+            <span className="info-text">Silang, Cavite</span>
+          </div>
+          <div className="maintenance-info-dot">•</div>
+          <div className="maintenance-info-item">
+            <span className="info-icon">🕐</span>
+            <span className="info-text">Mon – Sun, 9 AM – 7 PM</span>
+          </div>
+          <div className="maintenance-info-dot">•</div>
+          <div className="maintenance-info-item">
+            <span className="info-icon">🎀</span>
+            <span className="info-text">Custom Orders Available</span>
+          </div>
+        </div>
+
+        {/* Live Auto-Update Status Indicator */}
+        <div className="maintenance-live-indicator">
+          <span className="live-ping-dot" />
+          <span className="live-status-msg">Live Sync Active · Catalog will automatically restore when live</span>
+        </div>
+      </main>
+
+      <footer className="maintenance-footer">
+        <p>© 2026 Solyminx Flower Shop · Handcrafted Elegance</p>
+      </footer>
+    </div>
+  );
+}
+
 function App() {
   const [bouquets, setBouquets] = useState(hardcodedBouquets);
   const [sortOrder, setSortOrder] = useState('default');
@@ -58,10 +173,52 @@ function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
+  // Real-time catalog down / maintenance status
+  const [catalogStatus, setCatalogStatus] = useState({
+    isDown: false,
+    title: "We're Refreshing Our Blooms! 🌸",
+    message: "We are currently updating our flower catalog with fresh new arrangements and stock. We'll be back shortly!"
+  });
+
+  useEffect(() => {
+    const unsub = onSnapshot(doc(db, 'bouquets', '_catalog_status'), (docSnap) => {
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        setCatalogStatus({
+          isDown: !!data.isDown,
+          title: data.title || "We're Refreshing Our Blooms! 🌸",
+          message: data.message || "We are currently updating our flower catalog with fresh new arrangements and stock. We'll be back shortly!"
+        });
+      } else {
+        setCatalogStatus({
+          isDown: false,
+          title: "We're Refreshing Our Blooms! 🌸",
+          message: "We are currently updating our flower catalog with fresh new arrangements and stock. We'll be back shortly!"
+        });
+      }
+    }, (err) => {
+      console.warn("Could not fetch catalog status:", err);
+    });
+    return () => unsub();
+  }, []);
+
   useEffect(() => {
     const q = query(collection(db, 'bouquets'));
     const unsub = onSnapshot(q, (snapshot) => {
-      const dbBouquets = snapshot.docs.map(doc => {
+      // Also extract status directly from bouquets query snapshot
+      const statusDoc = snapshot.docs.find(d => d.id === '_catalog_status' || d.id === 'catalog_status');
+      if (statusDoc) {
+        const sData = statusDoc.data();
+        setCatalogStatus({
+          isDown: !!sData.isDown,
+          title: sData.title || "We're Refreshing Our Blooms! 🌸",
+          message: sData.message || "We are currently updating our flower catalog with fresh new arrangements and stock. We'll be back shortly!"
+        });
+      }
+
+      const dbBouquets = snapshot.docs
+        .filter(d => !d.id.startsWith('_') && d.id !== 'catalog_status' && d.data().name)
+        .map(doc => {
          const data = doc.data();
          return {
            id: doc.id,
@@ -168,6 +325,11 @@ function App() {
     
     return results.slice(0, 2);
   }, [bouquets]);
+
+  // If Catalog is marked as DOWN by Solyminx Admin, show the Maintenance screen
+  if (catalogStatus.isDown) {
+    return <CatalogMaintenanceView status={catalogStatus} />;
+  }
 
   return (
     <div className="brochure">

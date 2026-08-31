@@ -6,6 +6,16 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 
 ## 📜 Version History
 
+### 🏷️ Solyminx Brochure v1.2.4 (Catalog Maintenance Mode & Luxury Floral Down Screen)
+*   **Release Date:** September 1, 2026
+*   **Key Changes:**
+    *   **Real-Time Maintenance Mode:** Seamlessly listens to Firestore `bouquets/_catalog_status` and triggers instant state switching without needing page reload.
+    *   **Luxury Floral Maintenance Page:** Designed a luxury glassmorphism maintenance screen featuring animated glowing Solyminx halo logo, floating petals background, dynamic status badge, custom store announcements, and store operating hours.
+    *   **Direct Inquiry & Social CTAs:** Integrated direct contact buttons for **Facebook Messenger** and **TikTok (@solyminx)** so customers can always reach out for urgent orders while the catalog is refreshed.
+    *   **Seamless Auto-Restore:** The moment the admin turns the catalog online, the full catalog view and bouquet grid instantly restore without user action.
+
+---
+
 ### 🏷️ Solyminx Brochure v1.2.3 (Stock Availability & Sold Out Overlays)
 *   **Release Date:** August 25, 2026
 *   **Key Changes:**

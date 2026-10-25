@@ -380,7 +380,7 @@ function App() {
   }, [bouquets]);
 
   const novemberFlowers = useMemo(
-    () => bouquets.filter(bouquet => bouquet.isNovemberFeatured).slice(0, 4),
+    () => bouquets.filter(bouquet => bouquet.isNovemberFeatured),
     [bouquets]
   );
   const novemberPreviewFlowers = useMemo(() => {

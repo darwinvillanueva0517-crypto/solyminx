@@ -6,6 +6,14 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 
 ## 📜 Version History
 
+### 🏷️ Solyminx Brochure v1.2.7 (Unlimited November 1 Collection)
+*   **Release Date:** October 25, 2026
+*   **Key Changes:**
+    *   **No Feature Limit:** Every bouquet marked for November 1 in Solyminx Orders now appears in the Flowers of Remembrance section.
+    *   **Responsive Expansion:** The memorial grid continues wrapping cleanly as more arrangements are selected.
+
+---
+
 ### 🏷️ Solyminx Brochure v1.2.6 (November 1 Memorial Collection)
 *   **Release Date:** October 25, 2026
 *   **Key Changes:**

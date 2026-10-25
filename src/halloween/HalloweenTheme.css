@@ -429,10 +429,25 @@
 }
 
 .halloween-season .november-image-wrap {
+  height: 390px;
+  padding: 10px;
   border: 1px solid rgba(217, 138, 120, 0.68);
   border-color: color-mix(in srgb, var(--november-accent) 68%, transparent);
-  background: #17131c;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.72), transparent 58%),
+    #f1eadc;
   box-shadow: 0 8px 24px rgba(12, 9, 16, 0.24);
+}
+
+.halloween-season .november-image-wrap img {
+  border-radius: 14px;
+  background: #f7f1e6;
+  object-fit: contain;
+  object-position: center;
+}
+
+.halloween-season .november-card:hover .november-image-wrap img {
+  transform: scale(1.01);
 }
 
 .halloween-season .november-image-wrap::before {
@@ -1360,6 +1375,15 @@
 }
 
 @media (max-width: 700px) {
+  .halloween-season .november-image-wrap {
+    height: 235px;
+    padding: 7px;
+  }
+
+  .halloween-season .november-image-wrap img {
+    border-radius: 10px;
+  }
+
   .halloween-season .best-sellers-section {
     padding: 64px 16px 70px;
   }
@@ -1408,6 +1432,12 @@
 
   .halloween-season .seasonal-drift-item:nth-child(n + 4) {
     display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .halloween-season .november-image-wrap {
+    height: 220px;
   }
 }
 

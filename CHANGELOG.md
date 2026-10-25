@@ -6,6 +6,14 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 
 ## 📜 Version History
 
+### 🏷️ Solyminx Brochure v1.2.8 (November Poster Image Fit)
+*   **Release Date:** October 25, 2026
+*   **Key Changes:**
+    *   **Complete Promotional Images:** November 1 card artwork now uses a taller contained frame so embedded text and bouquet details are no longer cropped.
+    *   **Halloween-Only Treatment:** Cream poster framing, restrained hover zoom, and responsive image heights apply only while the October Halloween theme is active.
+
+---
+
 ### 🏷️ Solyminx Brochure v1.2.7 (Unlimited November 1 Collection)
 *   **Release Date:** October 25, 2026
 *   **Key Changes:**

@@ -1,0 +1,1610 @@
+/* October seasonal treatment: romantic midnight garden, keeping the original
+   Solyminx flower imagery and catalogue legible. */
+.halloween-season {
+  --rose: #bd704b;
+  --rose-light: #dda477;
+  --rose-dark: #67463f;
+  --blush: #f2e1d1;
+  --sage: #748167;
+  --sage-light: #dce0cf;
+  --cream: #f5efe5;
+  --ivory: #fffaf2;
+  --warm-brown: #58463a;
+  --text-dark: #302632;
+  --text-mid: #554955;
+  --text-light: #817482;
+  --gold: #cda86b;
+  --gold-light: #f0dcb5;
+  --shadow-soft: 0 8px 40px rgba(57, 37, 62, 0.11);
+  --shadow-card: 0 16px 52px rgba(48, 31, 51, 0.13);
+  --shadow-hover: 0 22px 62px rgba(71, 44, 75, 0.2);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(205, 168, 107, 0.08), transparent 40%),
+    var(--cream);
+}
+
+.halloween-season .hero {
+  background: #211a27;
+}
+
+.halloween-season .petal-decoration {
+  z-index: 0;
+}
+
+.catalog-glyph {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.halloween-season .seasonal-drift {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.halloween-season .seasonal-drift-item {
+  position: absolute;
+  top: -40px;
+  color: #f0dcb5;
+  animation: seasonalDrift linear infinite;
+  opacity: 0;
+}
+
+.halloween-season .seasonal-drift-item--star .catalog-glyph {
+  width: 12px;
+  height: 12px;
+}
+
+.halloween-season .seasonal-drift-item--bat .catalog-glyph {
+  width: 28px;
+  height: 28px;
+}
+
+.halloween-season .seasonal-drift-item--skeleton {
+  color: rgba(240, 220, 181, 0.9);
+}
+
+.halloween-season .seasonal-drift-item--skeleton .catalog-glyph {
+  width: 25px;
+  height: 32px;
+  filter: drop-shadow(0 3px 4px rgba(18, 12, 22, 0.24));
+}
+
+
+@keyframes seasonalDrift {
+  0% { transform: translate3d(0, -40px, 0) rotate(-12deg); opacity: 0; }
+  12%, 75% { opacity: 0.38; }
+  100% { transform: translate3d(-14px, 110vh, 0) rotate(18deg); opacity: 0; }
+}
+
+.halloween-season .seasonal-corners {
+  --corner-size: 160px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: rgba(152, 111, 76, 0.38);
+}
+
+.halloween-season .seasonal-corners .seasonal-corner-web {
+  position: absolute;
+  top: calc(4px - var(--corner-size) / 2);
+  left: calc(4px - var(--corner-size) / 2);
+  width: var(--corner-size);
+  height: var(--corner-size);
+  color: inherit;
+}
+
+.halloween-season .seasonal-corners .seasonal-corner-web--right {
+  left: auto;
+  right: calc(4px - var(--corner-size) / 2);
+}
+
+.halloween-season .contact-section .seasonal-corners {
+  color: rgba(240, 220, 181, 0.3);
+}
+
+.halloween-season .spider-web {
+  display: block;
+  width: 64px;
+  height: 64px;
+  color: rgba(244, 224, 187, 0.58);
+}
+
+.halloween-season .spider-leg-outline {
+  stroke: rgba(245, 226, 196, 0.5);
+  stroke-width: 2.6px;
+}
+
+.halloween-season .spider-legs {
+  stroke: currentColor;
+  stroke-width: 1.6px;
+}
+
+/* Sparse web details live on bouquet photography, as if caught between stems. */
+.halloween-season .bouquet-web-accent {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  z-index: 1;
+  display: block;
+  width: 112px;
+  height: 105px;
+  color: rgba(251, 239, 216, 0.76);
+  filter: drop-shadow(0 1px 1px rgba(30, 21, 34, 0.65));
+  pointer-events: none;
+}
+
+.halloween-season .bouquet-web-accent--right {
+  right: -3px;
+  left: auto;
+  transform: scaleX(-1);
+}
+
+.halloween-season .bouquet-web-silk {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 0.72px;
+}
+
+.halloween-season .bouquet-web-thread {
+  stroke-width: 0.58px;
+  opacity: 0.76;
+}
+
+.halloween-season .bouquet-web-spider {
+  position: absolute;
+  top: 72px;
+  left: 66px;
+  width: 21px;
+  height: 23px;
+  color: #251d2a;
+  filter: drop-shadow(0 0 1.4px rgba(255, 244, 219, 0.95)) drop-shadow(0 2px 2px rgba(22, 15, 25, 0.5));
+  transform: rotate(-10deg);
+  transform-origin: center;
+  animation: bouquetSpiderPerch 6.5s ease-in-out infinite;
+}
+
+.halloween-season .bouquet-web-spider-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.halloween-season .bouquet-web-accent--deep .bouquet-web-spider {
+  top: 79px;
+  left: 55px;
+  transform: rotate(7deg);
+}
+
+.halloween-season .bouquet-web-spider .spider-leg-outline {
+  stroke: rgba(248, 229, 198, 0.72);
+  stroke-width: 3px;
+}
+
+.halloween-season .bouquet-web-spider .spider-legs {
+  stroke-width: 1.8px;
+}
+
+@keyframes bouquetSpiderPerch {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-10deg); }
+  45% { transform: translate3d(-4px, -3px, 0) rotate(-4deg); }
+  70% { transform: translate3d(-2px, 1px, 0) rotate(-7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halloween-season .seasonal-drift {
+    display: none;
+  }
+
+  .halloween-season .bouquet-web-spider {
+    animation: none;
+  }
+
+}
+
+.halloween-season .hero-corner-web {
+  position: absolute;
+  top: -24px;
+  right: -30px;
+  z-index: 2;
+  display: block;
+  width: clamp(230px, 37vw, 490px);
+  height: auto;
+  color: rgba(250, 239, 218, 0.76);
+  transform: rotate(-2.4deg);
+  transform-origin: top right;
+  pointer-events: none;
+}
+
+.halloween-season .hero::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 18px;
+  border: 1px solid rgba(240, 220, 181, 0.28);
+  border-radius: 22px;
+  box-shadow: inset 0 0 50px rgba(240, 220, 181, 0.035);
+  pointer-events: none;
+}
+
+.halloween-season .hero-overlay {
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(221, 164, 119, 0.14), transparent 42%),
+    linear-gradient(180deg, rgba(29, 23, 35, 0.16) 0%, rgba(35, 27, 43, 0.54) 54%, #2d2434 100%);
+}
+
+.halloween-season .hero-logo {
+  background: rgba(255, 250, 241, 0.94);
+  box-shadow: 0 12px 50px rgba(20, 14, 25, 0.5), 0 0 0 6px rgba(215, 168, 93, 0.32);
+}
+
+.halloween-season .hero-tagline,
+.halloween-season .hero-title,
+.halloween-season .hero-subtitle,
+.halloween-season .scroll-label {
+  color: #fff6e9;
+  text-shadow: 0 2px 22px rgba(14, 10, 20, 0.4);
+}
+
+.halloween-season .hero-title span {
+  color: #f2b36f;
+}
+
+.halloween-season .hero-divider-line {
+  background: linear-gradient(90deg, transparent, #f2b36f, transparent);
+}
+
+.halloween-season .hero-divider-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f2b36f;
+}
+
+.halloween-season .hero-divider-icon .catalog-glyph {
+  width: 32px;
+  height: 32px;
+}
+
+.halloween-season .section-underline > span {
+  display: inline-flex;
+}
+
+.halloween-season .section-underline .catalog-glyph {
+  width: 22px;
+  height: 22px;
+}
+
+.halloween-season .section-desc,
+.halloween-season .bs-desc {
+  color: #695a64;
+}
+
+.halloween-season .search-icon {
+  display: inline-flex;
+  color: #8b6039;
+  opacity: 1;
+}
+
+.halloween-season .search-icon .catalog-glyph {
+  width: 19px;
+  height: 19px;
+}
+
+.halloween-season .intro-strip {
+  isolation: isolate;
+  padding-bottom: 46px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(240, 220, 181, 0.1) 0 1px, transparent 2px),
+    radial-gradient(circle at 86% 74%, rgba(240, 220, 181, 0.11) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 110%, rgba(189, 112, 75, 0.2), transparent 55%),
+    linear-gradient(120deg, #382c3d, #65453f 52%, #382c3d);
+  background-size: 34px 34px, 46px 46px, auto, auto;
+}
+
+.halloween-season .intro-strip::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 0;
+  height: 54px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(205, 168, 107, 0.11), transparent 58%),
+    linear-gradient(180deg, transparent, rgba(37, 30, 43, 0.88) 76%, #251e2b);
+  pointer-events: none;
+}
+
+.halloween-season .intro-strip p {
+  z-index: 1;
+  text-shadow: 0 3px 18px rgba(14, 10, 18, 0.34);
+}
+
+/* The November 1 showcase keeps its respectful memorial tone while joining
+   the current midnight-garden palette. These overrides live here so removing
+   the Halloween module restores the regular candlelight design untouched. */
+.halloween-season .november-memorial-section {
+  border-block-color: rgba(240, 220, 181, 0.16);
+  background:
+    radial-gradient(circle at 50% -8%, rgba(221, 164, 119, 0.2), transparent 34%),
+    radial-gradient(ellipse at 10% 65%, rgba(124, 91, 121, 0.18), transparent 42%),
+    linear-gradient(145deg, #2d2332 0%, #463446 50%, #302832 100%);
+}
+
+.halloween-season .november-memorial-section::before {
+  opacity: 0.48;
+  background-image:
+    radial-gradient(circle at 20% 28%, rgba(240, 220, 181, 0.12) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 80% 72%, rgba(221, 164, 119, 0.1) 0 1px, transparent 1.5px);
+}
+
+.halloween-season .november-glow {
+  opacity: 0.2;
+  background: #d89b61;
+}
+
+.halloween-season .november-eyebrow {
+  color: #f0dcb5;
+  border-color: rgba(240, 220, 181, 0.3);
+  background: rgba(255, 250, 242, 0.06);
+}
+
+.halloween-season .november-header h2 {
+  color: #fffaf2;
+  text-shadow: 0 3px 22px rgba(11, 8, 15, 0.34);
+}
+
+.halloween-season .november-header h2 em {
+  color: #f2b36f;
+}
+
+.halloween-season .november-header p {
+  color: rgba(255, 246, 233, 0.78);
+}
+
+.halloween-season .november-divider {
+  color: #e4b27c;
+}
+
+.halloween-season .november-divider i {
+  background: linear-gradient(90deg, transparent, rgba(240, 220, 181, 0.62));
+}
+
+.halloween-season .november-preview-label {
+  color: rgba(240, 220, 181, 0.6);
+}
+
+.halloween-season .november-empty-space {
+  border-color: rgba(240, 220, 181, 0.2);
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(189, 112, 75, 0.11), transparent 58%),
+    rgba(20, 16, 24, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 242, 0.06),
+    0 18px 48px rgba(12, 9, 16, 0.16);
+}
+
+.halloween-season .november-empty-space::before,
+.halloween-season .november-empty-space::after {
+  background: linear-gradient(90deg, transparent, rgba(240, 220, 181, 0.24));
+}
+
+.halloween-season .november-empty-space span {
+  border-color: rgba(240, 220, 181, 0.46);
+  box-shadow: 0 0 12px rgba(221, 164, 119, 0.2);
+}
+
+.halloween-season .november-card {
+  --november-accent: #d98a78;
+  border-color: rgba(217, 138, 120, 0.62);
+  border-color: color-mix(in srgb, var(--november-accent) 62%, transparent);
+  background: linear-gradient(160deg, #4b3047 0%, #352537 52%, #261f2c 100%);
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--november-accent) 14%, transparent), transparent 42%),
+    linear-gradient(160deg, #4b3047 0%, #352537 52%, #261f2c 100%);
+  box-shadow:
+    0 22px 58px rgba(12, 9, 16, 0.44),
+    0 0 0 1px rgba(255, 247, 232, 0.04),
+    0 0 34px color-mix(in srgb, var(--november-accent) 12%, transparent);
+}
+
+.halloween-season .november-card::before {
+  border-color: rgba(217, 138, 120, 0.38);
+  border-color: color-mix(in srgb, var(--november-accent) 38%, transparent);
+}
+
+.halloween-season .november-card:hover {
+  border-color: #e8b37c;
+  border-color: color-mix(in srgb, var(--november-accent) 82%, #fff5df 18%);
+  box-shadow:
+    0 30px 72px rgba(12, 9, 16, 0.56),
+    0 0 42px color-mix(in srgb, var(--november-accent) 24%, transparent);
+}
+
+.halloween-season .november-image-wrap {
+  border: 1px solid rgba(217, 138, 120, 0.68);
+  border-color: color-mix(in srgb, var(--november-accent) 68%, transparent);
+  background: #17131c;
+  box-shadow: 0 8px 24px rgba(12, 9, 16, 0.24);
+}
+
+.halloween-season .november-image-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid rgba(255, 250, 242, 0.1);
+  box-shadow: inset 0 -42px 54px rgba(20, 15, 23, 0.12);
+  pointer-events: none;
+}
+
+.halloween-season .november-card-body {
+  color: #fff8ed;
+}
+
+.halloween-season .november-card-row strong {
+  color: #fff8ed;
+  text-shadow: 0 2px 18px rgba(8, 6, 10, 0.34);
+}
+
+.halloween-season .november-card-kicker,
+.halloween-season .november-card-link {
+  color: var(--november-accent);
+}
+
+.halloween-season .november-card-kicker {
+  position: relative;
+  color: #e9b780;
+  color: color-mix(in srgb, var(--november-accent) 82%, #fff5df 18%);
+}
+
+.halloween-season .november-card-kicker::before,
+.halloween-season .november-card-kicker::after {
+  content: '✦';
+  margin: 0 8px;
+  color: var(--november-accent);
+  font-size: 0.58rem;
+}
+
+.halloween-season .november-card-price,
+.halloween-season .november-card-price-group {
+  color: #241923;
+  border-color: #edc68c;
+  border-color: color-mix(in srgb, var(--november-accent) 78%, #fff4dd 22%);
+  background: linear-gradient(135deg, #f7c8a3, #e99a82);
+  background: linear-gradient(135deg, #f6d79b, var(--november-accent));
+  box-shadow: 0 7px 22px color-mix(in srgb, var(--november-accent) 26%, transparent);
+}
+
+.halloween-season .november-card-price-original {
+  color: rgba(45, 30, 37, 0.62);
+}
+
+.halloween-season .november-card-flowers {
+  color: rgba(255, 246, 233, 0.76);
+}
+
+.halloween-season .november-card-link {
+  margin-top: auto;
+  padding: 12px 18px;
+  border: 1px solid rgba(217, 138, 120, 0.46);
+  border: 1px solid color-mix(in srgb, var(--november-accent) 46%, transparent);
+  border-radius: 999px;
+  background: rgba(217, 138, 120, 0.11);
+  background: color-mix(in srgb, var(--november-accent) 11%, transparent);
+  transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.halloween-season .november-card:hover .november-card-link {
+  color: #241923;
+  background: linear-gradient(135deg, #f7c8a3, #e99a82);
+  background: linear-gradient(135deg, #f6d79b, var(--november-accent));
+  box-shadow: 0 7px 22px color-mix(in srgb, var(--november-accent) 24%, transparent);
+}
+
+/* Best sellers bridge the dark hero and warm collection with the same
+   midnight-garden palette instead of retaining the regular white section. */
+.halloween-season .best-sellers-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: none;
+  padding: 88px max(24px, calc((100vw - 1150px) / 2)) 92px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(240, 220, 181, 0.12) 0 1px, transparent 2px),
+    radial-gradient(circle at 86% 76%, rgba(221, 164, 119, 0.1) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 0%, rgba(189, 112, 75, 0.18), transparent 48%),
+    linear-gradient(145deg, #251e2b 0%, #3a2d40 56%, #2d2831 100%);
+  background-size: 42px 42px, 58px 58px, auto, auto;
+}
+
+.halloween-season .best-sellers-section::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: 76px;
+  background: linear-gradient(180deg, transparent, rgba(45, 39, 49, 0.24) 58%, rgba(43, 35, 48, 0.94));
+  pointer-events: none;
+}
+
+.halloween-season .best-sellers-section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: 190px;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(221, 164, 119, 0.14), transparent 46%),
+    linear-gradient(180deg, rgba(37, 30, 43, 0.62), transparent 72%);
+  pointer-events: none;
+}
+
+.halloween-season .best-sellers-section .seasonal-corners {
+  z-index: 0;
+  color: rgba(240, 220, 181, 0.28);
+}
+
+.halloween-season .best-sellers-section .seasonal-corner-web:not(.seasonal-corner-web--right) {
+  top: -43px;
+  left: -48px;
+  width: 134px;
+  height: 134px;
+  opacity: 0.58;
+  transform: rotate(-7deg);
+}
+
+.halloween-season .best-sellers-section .seasonal-corner-web--right {
+  top: -73px;
+  right: -79px;
+  width: 208px;
+  height: 208px;
+  opacity: 0.82;
+  transform: rotate(9deg);
+}
+
+.halloween-season .bs-header {
+  position: relative;
+  z-index: 1;
+}
+
+.halloween-season .bs-header::after {
+  content: '';
+  display: block;
+  width: 84px;
+  height: 1px;
+  margin: 24px auto 0;
+  background: linear-gradient(90deg, transparent, #f0dcb5 28%, #dda477 72%, transparent);
+  box-shadow: 0 0 12px rgba(240, 220, 181, 0.22);
+}
+
+.halloween-season .best-sellers-section .bs-label {
+  color: #f0dcb5;
+  border: 1px solid rgba(240, 220, 181, 0.24);
+  background: rgba(255, 250, 242, 0.07);
+}
+
+.halloween-season .bs-title {
+  color: #fffaf2;
+  text-shadow: 0 3px 22px rgba(11, 8, 15, 0.3);
+}
+
+.halloween-season .bs-title em {
+  color: #f2b36f;
+}
+
+.halloween-season .bs-desc {
+  color: rgba(255, 246, 233, 0.78);
+}
+
+.halloween-season .bs-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.halloween-season .bs-card {
+  border: 1px solid rgba(240, 220, 181, 0.32);
+  background: #fffaf2;
+  box-shadow: 0 18px 48px rgba(12, 9, 16, 0.3);
+}
+
+.halloween-season .bs-card:hover {
+  border-color: rgba(240, 220, 181, 0.55);
+  box-shadow: 0 24px 62px rgba(12, 9, 16, 0.4);
+}
+
+.halloween-season .bs-image-wrap {
+  background: #e9dfd3;
+}
+
+.halloween-season .bs-info {
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(205, 168, 107, 0.12), transparent 45%),
+    #fffaf2;
+}
+
+.halloween-season .bs-name {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border: 1px solid rgba(189, 112, 75, 0.13);
+  border-radius: 13px;
+  color: #382a40;
+  background: linear-gradient(110deg, rgba(189, 112, 75, 0.15), rgba(205, 168, 107, 0.16));
+}
+
+.halloween-season .bs-divider {
+  background: linear-gradient(90deg, #bd704b, rgba(205, 168, 107, 0.5), transparent);
+}
+
+.halloween-season .bs-flowers {
+  color: #625662;
+}
+
+.halloween-season .bs-flowers strong {
+  color: #754735;
+}
+
+.halloween-season .bs-action-btn {
+  border-color: #75474d;
+  color: #75474d;
+  background: rgba(255, 250, 242, 0.7);
+}
+
+.halloween-season .bs-action-btn:hover {
+  border-color: #382a40;
+  color: #fffaf2;
+  background: linear-gradient(135deg, #49334d, #2f2637);
+  box-shadow: 0 7px 20px rgba(48, 38, 50, 0.22);
+}
+
+.halloween-season .products-section {
+  position: relative;
+  max-width: none;
+  padding-right: max(24px, calc((100vw - 1252px) / 2));
+  padding-left: max(24px, calc((100vw - 1252px) / 2));
+  background:
+    radial-gradient(circle at 12% 18%, rgba(240, 220, 181, 0.13) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 84% 68%, rgba(221, 164, 119, 0.1) 0 1px, transparent 1.7px),
+    radial-gradient(ellipse at 50% 0%, rgba(189, 112, 75, 0.2), transparent 43%),
+    radial-gradient(ellipse at 0% 48%, rgba(117, 71, 77, 0.24), transparent 34%),
+    radial-gradient(ellipse at 100% 76%, rgba(116, 129, 103, 0.12), transparent 31%),
+    linear-gradient(180deg, #2b2330 0%, #3a2d40 43%, #27232c 100%);
+  background-size: 58px 58px, 73px 73px, auto, auto, auto, auto;
+  box-shadow: inset 0 30px 70px rgba(8, 6, 10, 0.2), inset 0 -24px 64px rgba(8, 6, 10, 0.18);
+}
+
+.halloween-season .products-section .section-label {
+  color: #f0dcb5;
+  background: rgba(205, 168, 107, 0.13);
+  border: 1px solid rgba(240, 220, 181, 0.18);
+}
+
+.halloween-season .products-section .section-title {
+  color: #fff8ed;
+  text-shadow: 0 3px 20px rgba(8, 6, 10, 0.3);
+}
+
+.halloween-season .products-section .section-title em {
+  color: #e3a56e;
+}
+
+.halloween-season .products-section .section-desc {
+  color: rgba(255, 248, 237, 0.76);
+}
+
+.halloween-season .products-section .section-underline::before,
+.halloween-season .products-section .section-underline::after {
+  background: linear-gradient(90deg, transparent, rgba(205, 168, 107, 0.78));
+}
+
+.halloween-season .products-section .section-underline::after {
+  background: linear-gradient(90deg, rgba(205, 168, 107, 0.78), transparent);
+}
+
+.halloween-season .products-section .section-underline span {
+  color: #e0a56d;
+}
+
+.halloween-season .product-card,
+.halloween-season .bs-card {
+  border-color: rgba(103, 70, 63, 0.16);
+  box-shadow: 0 14px 42px rgba(48, 38, 50, 0.11);
+}
+
+.halloween-season .product-card:hover,
+.halloween-season .bs-card:hover {
+  box-shadow: 0 22px 56px rgba(71, 44, 75, 0.19);
+}
+
+.halloween-season .product-name,
+.halloween-season .bs-name {
+  background: linear-gradient(110deg, rgba(189, 112, 75, 0.13), rgba(205, 168, 107, 0.1));
+}
+
+.halloween-season .product-badge,
+.halloween-season .price-pillar,
+.halloween-season .bs-price-box {
+  background: #382a40;
+  color: #fff6e9;
+}
+
+.halloween-season .flower-tag {
+  background: rgba(116, 129, 103, 0.11);
+  border-color: rgba(116, 129, 103, 0.2);
+}
+
+.halloween-season .bs-badge {
+  background: linear-gradient(135deg, #bd704b, #8a574b);
+  box-shadow: 0 5px 18px rgba(88, 54, 50, 0.22);
+}
+
+.halloween-season .bs-price-box {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #49334d, #2f2637);
+  color: #fff6e9;
+  box-shadow: 0 5px 14px rgba(48, 38, 50, 0.15);
+}
+
+.halloween-season .bs-price-regular,
+.halloween-season .bs-price-sale {
+  color: #fff6e9;
+}
+
+.halloween-season .bs-price-original {
+  color: rgba(255, 246, 233, 0.72);
+}
+
+/* Collection cards: antique-gold details with a restrained Halloween palette. */
+.halloween-season .controls-container {
+  padding: 12px 16px;
+  border: 1px solid rgba(240, 220, 181, 0.32);
+  border-bottom-color: rgba(205, 168, 107, 0.45);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(73, 51, 77, 0.96), rgba(47, 38, 55, 0.97));
+  box-shadow: 0 16px 36px rgba(8, 6, 10, 0.3), inset 0 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.halloween-season .search-input,
+.halloween-season .custom-select-trigger {
+  border-color: rgba(205, 168, 107, 0.4);
+  background: rgba(255, 250, 242, 0.96);
+  box-shadow: 0 5px 16px rgba(8, 6, 10, 0.17);
+}
+
+.halloween-season .search-input:focus,
+.halloween-season .custom-select-trigger:hover,
+.halloween-season .custom-select-trigger.active {
+  border-color: #bd704b;
+  box-shadow: 0 0 0 3px rgba(189, 112, 75, 0.12), 0 5px 16px rgba(48, 38, 50, 0.08);
+}
+
+.halloween-season .sort-wrapper label {
+  color: #f0dcb5;
+}
+
+.halloween-season .select-arrow-icon {
+  color: #bd704b;
+}
+
+.halloween-season .custom-select-options {
+  border-color: rgba(152, 111, 76, 0.28);
+  background: rgba(255, 250, 242, 0.98);
+  box-shadow: 0 12px 30px rgba(48, 38, 50, 0.16);
+}
+
+.halloween-season .custom-select-option:hover {
+  background: rgba(205, 168, 107, 0.16);
+  color: #71442b;
+}
+
+.halloween-season .custom-select-option.selected {
+  background: linear-gradient(135deg, #8a574b, #382a40);
+  color: #fff6e9;
+}
+
+.halloween-season .product-card {
+  border: 1px solid rgba(125, 83, 62, 0.24);
+  border-radius: 24px;
+  background: #fffaf2;
+  box-shadow: 0 18px 46px rgba(8, 6, 10, 0.3), inset 0 0 0 1px rgba(205, 168, 107, 0.08);
+}
+
+.halloween-season .product-card:nth-child(even) {
+  background: #fbf4ed;
+  border-color: rgba(205, 168, 107, 0.3);
+}
+
+.halloween-season .product-card:nth-child(4n + 2)::after,
+.halloween-season .product-card:nth-child(4n + 4)::after {
+  content: '';
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(152, 111, 76, 0.42);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.halloween-season .product-card:nth-child(4n + 4)::after {
+  right: auto;
+  left: 17px;
+  border-radius: 50%;
+  transform: none;
+  box-shadow: 8px 0 0 -2px rgba(189, 112, 75, 0.22);
+}
+
+.halloween-season .product-card-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(255, 238, 205, 0.45);
+  border-radius: 15px;
+  box-shadow: inset 0 0 0 1px rgba(48, 38, 50, 0.08);
+  pointer-events: none;
+}
+
+.halloween-season .product-badge {
+  z-index: 2;
+  background: #382a40;
+  color: #fff6e9;
+  box-shadow: 0 5px 16px rgba(35, 25, 39, 0.28);
+}
+
+.halloween-season .product-badge-sale-price {
+  color: #f2bd79;
+}
+
+.halloween-season .product-badge-bestseller,
+.halloween-season .modal-bestseller-badge {
+  background: linear-gradient(135deg, #bd704b, #75474d);
+  box-shadow: 0 5px 16px rgba(70, 41, 44, 0.28);
+}
+
+.halloween-season .product-card-body {
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(205, 168, 107, 0.1), transparent 38%),
+    #fffaf2;
+}
+
+.halloween-season .product-card:nth-child(even) .product-card-body {
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(117, 71, 77, 0.1), transparent 40%),
+    linear-gradient(145deg, #fff9f1, #f7eee9);
+}
+
+.halloween-season .product-name {
+  border: 1px solid rgba(189, 112, 75, 0.12);
+  color: #382a40;
+  background: linear-gradient(110deg, rgba(189, 112, 75, 0.15), rgba(205, 168, 107, 0.16));
+}
+
+.halloween-season .product-divider {
+  background: linear-gradient(90deg, #bd704b, rgba(205, 168, 107, 0.45), transparent);
+}
+
+.halloween-season .flower-tag {
+  color: #514851;
+  background: rgba(116, 129, 103, 0.1);
+  border-color: rgba(116, 129, 103, 0.25);
+}
+
+.halloween-season .filler-tag {
+  color: #754735;
+  background: rgba(189, 112, 75, 0.08);
+  border-color: rgba(189, 112, 75, 0.22);
+}
+
+.halloween-season .price-pillar {
+  background: linear-gradient(135deg, #49334d, #2f2637);
+  box-shadow: 0 8px 20px rgba(48, 38, 50, 0.2);
+}
+
+.halloween-season .price-pillar-sale {
+  color: #fff6e9;
+}
+
+/* Product-detail modal uses the same ivory, plum, sage and antique-gold system. */
+.halloween-season .image-modal-overlay {
+  background: rgba(20, 15, 24, 0.92);
+}
+
+.halloween-season .image-modal-container {
+  border: 1px solid rgba(240, 220, 181, 0.42);
+  background: #fffaf2;
+  box-shadow: 0 36px 100px rgba(9, 7, 12, 0.64), 0 0 0 6px rgba(205, 168, 107, 0.07), inset 0 0 0 8px rgba(205, 168, 107, 0.08);
+}
+
+.halloween-season .image-modal-container::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: 9;
+  border: 1px solid rgba(205, 168, 107, 0.24);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.halloween-season .image-modal-image-wrap {
+  background: #211a27;
+}
+
+.halloween-season .image-modal-details {
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(205, 168, 107, 0.14), transparent 44%),
+    #fffaf2;
+}
+
+.halloween-season .modal-product-name {
+  border: 1px solid rgba(189, 112, 75, 0.15);
+  color: #382a40;
+  background: linear-gradient(110deg, rgba(189, 112, 75, 0.16), rgba(205, 168, 107, 0.17));
+}
+
+.halloween-season .modal-price-pill {
+  color: #fff6e9;
+  background: linear-gradient(135deg, #49334d, #2f2637);
+  box-shadow: 0 8px 20px rgba(48, 38, 50, 0.22);
+}
+
+.halloween-season .modal-price-original {
+  color: rgba(255, 246, 233, 0.68);
+}
+
+.halloween-season .modal-price-sale {
+  color: #f2bd79;
+}
+
+.halloween-season .modal-divider {
+  background: linear-gradient(90deg, #bd704b, rgba(205, 168, 107, 0.48), transparent);
+}
+
+.halloween-season .modal-section-label {
+  color: #748167;
+}
+
+.halloween-season .modal-section-label.filler-label {
+  color: #bd704b;
+}
+
+.halloween-season .modal-tag {
+  color: #514851;
+  border-color: rgba(116, 129, 103, 0.25);
+  background: rgba(116, 129, 103, 0.09);
+}
+
+.halloween-season .modal-tag.filler-tag {
+  color: #754735;
+  border-color: rgba(189, 112, 75, 0.22);
+  background: rgba(189, 112, 75, 0.08);
+}
+
+.halloween-season .image-modal-close {
+  color: #f0dcb5;
+  border: 1px solid rgba(240, 220, 181, 0.34);
+  background: rgba(47, 38, 55, 0.94);
+}
+
+.halloween-season .image-modal-close:hover {
+  color: #fffaf2;
+  background: #67463f;
+}
+
+.halloween-season .modal-bestseller-badge {
+  background: linear-gradient(135deg, #bd704b, #75474d);
+  box-shadow: 0 5px 18px rgba(43, 29, 39, 0.34);
+}
+
+/* Unified product surfaces: carry the November plum and rose-copper card
+   language through Best Sellers, the full collection, and product details. */
+.halloween-season .bs-card,
+.halloween-season .product-card {
+  --catalog-card-accent: #d98a78;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(217, 138, 120, 0.64);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217, 138, 120, 0.13), transparent 42%),
+    linear-gradient(160deg, #4b3047 0%, #352537 52%, #261f2c 100%);
+  box-shadow: 0 22px 58px rgba(12, 9, 16, 0.44), 0 0 34px rgba(217, 138, 120, 0.1);
+}
+
+.halloween-season .bs-card::before,
+.halloween-season .product-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  z-index: 5;
+  border: 1px solid rgba(217, 138, 120, 0.38);
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.halloween-season .product-card:nth-child(even),
+.halloween-season .product-card:nth-child(even) .product-card-body,
+.halloween-season .product-card-body,
+.halloween-season .bs-info {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217, 138, 120, 0.09), transparent 46%),
+    linear-gradient(160deg, #4b3047 0%, #352537 55%, #261f2c 100%);
+}
+
+.halloween-season .product-card:nth-child(4n + 2)::after,
+.halloween-season .product-card:nth-child(4n + 4)::after {
+  display: none;
+}
+
+.halloween-season .product-card-image-wrap {
+  margin: 9px 9px 0;
+  overflow: hidden;
+  border: 1px solid rgba(217, 138, 120, 0.68);
+  border-radius: 18px;
+  background: #17131c;
+  box-shadow: 0 8px 24px rgba(12, 9, 16, 0.24);
+}
+
+.halloween-season .product-card-image-wrap > img {
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center;
+}
+
+.halloween-season .product-card-image-wrap::after {
+  inset: 0;
+  border-color: rgba(255, 238, 225, 0.13);
+  border-radius: inherit;
+  box-shadow: inset 0 -42px 54px rgba(20, 15, 23, 0.12);
+}
+
+.halloween-season .product-card-body {
+  align-items: center;
+  color: #fff8ed;
+  text-align: center;
+}
+
+.halloween-season .product-name {
+  color: #fff8ed;
+  border-color: transparent;
+  background: transparent;
+  text-shadow: 0 2px 18px rgba(8, 6, 10, 0.34);
+}
+
+.halloween-season .product-divider {
+  background: linear-gradient(90deg, transparent, rgba(217, 138, 120, 0.72), transparent);
+}
+
+.halloween-season .flower-section {
+  width: 100%;
+  text-align: left;
+}
+
+.halloween-season .flower-label {
+  color: #e9a08d;
+}
+
+.halloween-season .flower-tag,
+.halloween-season .filler-tag {
+  color: rgba(255, 246, 233, 0.82);
+  border-color: rgba(217, 138, 120, 0.3);
+  background: rgba(217, 138, 120, 0.1);
+}
+
+.halloween-season .product-badge,
+.halloween-season .price-pillar {
+  color: #241923;
+  border: 1px solid rgba(255, 218, 188, 0.72);
+  background: linear-gradient(135deg, #f7c8a3, #d98a78);
+  box-shadow: 0 7px 22px rgba(217, 138, 120, 0.28);
+}
+
+.halloween-season .price-pillar {
+  align-self: center;
+  border-radius: 999px;
+}
+
+.halloween-season .product-badge-original-price,
+.halloween-season .price-pillar-original {
+  color: rgba(45, 30, 37, 0.62);
+}
+
+.halloween-season .product-badge-sale-price,
+.halloween-season .price-pillar-sale {
+  color: #241923;
+}
+
+.halloween-season .bs-card {
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.halloween-season .bs-image-wrap {
+  margin: 9px 0 9px 9px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 138, 120, 0.68);
+  border-radius: 18px;
+  background: #17131c;
+  box-shadow: 0 8px 24px rgba(12, 9, 16, 0.24);
+}
+
+.halloween-season .bs-image-wrap > img {
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center;
+}
+
+.halloween-season .bs-info {
+  align-items: center;
+  color: #fff8ed;
+  text-align: center;
+}
+
+.halloween-season .bs-info-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
+}
+
+.halloween-season .bs-name {
+  width: auto;
+  color: #fff8ed;
+  border-color: transparent;
+  background: transparent;
+  text-shadow: 0 2px 18px rgba(8, 6, 10, 0.34);
+}
+
+.halloween-season .bs-price-box {
+  color: #241923;
+  border: 1px solid rgba(255, 218, 188, 0.72);
+  background: linear-gradient(135deg, #f7c8a3, #d98a78);
+  box-shadow: 0 7px 22px rgba(217, 138, 120, 0.28);
+}
+
+.halloween-season .bs-price-regular,
+.halloween-season .bs-price-sale {
+  color: #241923;
+}
+
+.halloween-season .bs-price-original {
+  color: rgba(45, 30, 37, 0.62);
+}
+
+.halloween-season .bs-divider {
+  background: linear-gradient(90deg, transparent, rgba(217, 138, 120, 0.72), transparent);
+}
+
+.halloween-season .bs-flowers,
+.halloween-season .bs-flowers strong {
+  color: rgba(255, 246, 233, 0.8);
+}
+
+.halloween-season .bs-action-btn {
+  align-self: stretch;
+  color: #e9a08d;
+  border-color: rgba(217, 138, 120, 0.58);
+  background: rgba(217, 138, 120, 0.1);
+}
+
+.halloween-season .bs-action-btn:hover {
+  color: #241923;
+  border-color: #efb49f;
+  background: linear-gradient(135deg, #f7c8a3, #d98a78);
+  box-shadow: 0 7px 22px rgba(217, 138, 120, 0.28);
+}
+
+.halloween-season .image-modal-container {
+  border-color: rgba(217, 138, 120, 0.66);
+  background: linear-gradient(160deg, #4b3047 0%, #352537 55%, #261f2c 100%);
+  box-shadow: 0 36px 100px rgba(9, 7, 12, 0.68), 0 0 0 6px rgba(217, 138, 120, 0.08);
+}
+
+.halloween-season .image-modal-container::before {
+  border-color: rgba(217, 138, 120, 0.38);
+}
+
+.halloween-season .image-modal-image-wrap {
+  margin: 9px 0 9px 9px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 138, 120, 0.68);
+  border-radius: 18px;
+}
+
+.halloween-season .image-modal-image-wrap > img {
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center;
+}
+
+.halloween-season .image-modal-details {
+  color: #fff8ed;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217, 138, 120, 0.09), transparent 46%),
+    linear-gradient(160deg, #4b3047 0%, #352537 55%, #261f2c 100%);
+}
+
+.halloween-season .modal-product-name {
+  color: #fff8ed;
+  border-color: transparent;
+  background: transparent;
+  text-shadow: 0 2px 18px rgba(8, 6, 10, 0.34);
+}
+
+.halloween-season .modal-price-pill {
+  color: #241923;
+  border: 1px solid rgba(255, 218, 188, 0.72);
+  background: linear-gradient(135deg, #f7c8a3, #d98a78);
+  box-shadow: 0 7px 22px rgba(217, 138, 120, 0.28);
+}
+
+.halloween-season .modal-price-original {
+  color: rgba(45, 30, 37, 0.62);
+}
+
+.halloween-season .modal-price-sale {
+  color: #241923;
+}
+
+.halloween-season .modal-divider {
+  background: linear-gradient(90deg, transparent, rgba(217, 138, 120, 0.72), transparent);
+}
+
+.halloween-season .modal-section-label,
+.halloween-season .modal-section-label.filler-label {
+  color: #e9a08d;
+}
+
+.halloween-season .modal-tag,
+.halloween-season .modal-tag.filler-tag {
+  color: rgba(255, 246, 233, 0.82);
+  border-color: rgba(217, 138, 120, 0.3);
+  background: rgba(217, 138, 120, 0.1);
+}
+
+@media (max-width: 900px) {
+  .halloween-season .bs-image-wrap {
+    margin: 7px 7px 0;
+    border-radius: 15px;
+  }
+
+  .halloween-season .image-modal-image-wrap {
+    margin: 7px 7px 0;
+    border-radius: 15px;
+  }
+
+  .halloween-season .product-card-image-wrap {
+    margin: 7px 7px 0;
+    border-radius: 15px;
+  }
+}
+
+/* The maintenance view is also seasonal when the October catalog is offline. */
+.halloween-season.maintenance-page-wrapper {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(240, 220, 181, 0.1) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 16%, rgba(189, 112, 75, 0.2), transparent 42%),
+    linear-gradient(145deg, #211a27, #3a2d40 58%, #2d2831);
+  background-size: 46px 46px, auto, auto;
+}
+
+.halloween-season .maintenance-card-container {
+  border-color: rgba(240, 220, 181, 0.34);
+  background: rgba(255, 250, 242, 0.94);
+  box-shadow: 0 30px 90px rgba(10, 7, 13, 0.48), 0 0 0 7px rgba(205, 168, 107, 0.06);
+}
+
+.halloween-season .maintenance-logo-halo {
+  background: radial-gradient(circle, rgba(205, 168, 107, 0.3), transparent 68%);
+}
+
+.halloween-season .maintenance-badge {
+  color: #754735;
+  border-color: rgba(189, 112, 75, 0.24);
+  background: rgba(205, 168, 107, 0.13);
+}
+
+.halloween-season .maintenance-badge-icon,
+.halloween-season .maintenance-badge-sparkle,
+.halloween-season .maintenance-flower-symbol,
+.halloween-season .info-icon {
+  display: inline-flex;
+  color: #8b6039;
+}
+
+.halloween-season .maintenance-badge .catalog-glyph,
+.halloween-season .maintenance-flower-symbol .catalog-glyph,
+.halloween-season .info-icon .catalog-glyph {
+  width: 20px;
+  height: 20px;
+}
+
+.halloween-season .maintenance-line {
+  background: linear-gradient(90deg, transparent, #cda86b, transparent);
+}
+
+.halloween-season .maintenance-info-bar {
+  border-color: rgba(152, 111, 76, 0.18);
+  background: rgba(205, 168, 107, 0.09);
+}
+
+.halloween-season .maintenance-btn-fb,
+.halloween-season .maintenance-btn-tiktok {
+  border-color: rgba(103, 70, 63, 0.2);
+  background: linear-gradient(135deg, #49334d, #2f2637);
+  color: #fffaf2;
+}
+
+.halloween-season .maintenance-footer {
+  color: rgba(240, 220, 181, 0.72);
+}
+
+@media (max-width: 700px) {
+  .halloween-season .best-sellers-section {
+    padding: 64px 16px 70px;
+  }
+
+  .halloween-season .bs-header::after {
+    margin-top: 18px;
+  }
+
+  .halloween-season .bouquet-web-accent {
+    width: 88px;
+    height: 82px;
+  }
+
+  .halloween-season .bouquet-web-spider {
+    top: 55px;
+    left: 51px;
+    width: 16px;
+    height: 18px;
+  }
+
+  .halloween-season .bouquet-web-accent--deep .bouquet-web-spider {
+    top: 61px;
+    left: 43px;
+  }
+
+  .halloween-season .hero-corner-web {
+    top: -10px;
+    right: -15px;
+    width: 52vw;
+    max-width: 205px;
+  }
+
+  .halloween-season .hero::after {
+    inset: 10px;
+    border-radius: 18px;
+  }
+
+  .halloween-season .products-section {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .halloween-season .seasonal-corners {
+    --corner-size: 112px;
+  }
+
+  .halloween-season .seasonal-drift-item:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+.halloween-season .section-label,
+.halloween-season .bs-label {
+  color: #71442b;
+  background: rgba(215, 168, 93, 0.19);
+}
+
+.halloween-season .bs-title em,
+.halloween-season .section-underline span {
+  color: #b66c3d;
+}
+
+/* Enchanted Autumn Garden styling for the lower feature and contact sections. */
+.halloween-season .features-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 13% 22%, rgba(152, 111, 76, 0.17) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 78% 62%, rgba(103, 70, 63, 0.1) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 86% 14%, rgba(240, 220, 181, 0.48) 0 22px, rgba(205, 168, 107, 0.12) 23px, transparent 72px),
+    radial-gradient(ellipse at 50% 0%, rgba(205, 168, 107, 0.18), transparent 46%),
+    linear-gradient(180deg, #f5efe5 0%, #ece3d7 100%);
+  background-size: 62px 62px, 79px 79px, auto, auto, auto;
+}
+
+.halloween-season .features-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.halloween-season .feature-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(103, 70, 63, 0.14);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #fffaf2 0%, #f7ede1 100%);
+  box-shadow: 0 12px 34px rgba(48, 38, 50, 0.1);
+}
+
+.halloween-season .feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24%;
+  width: 52%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #cda86b, #bd704b, #cda86b, transparent);
+}
+
+.halloween-season .feature-card::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(152, 111, 76, 0.45);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.halloween-season .feature-card:hover {
+  border-color: rgba(189, 112, 75, 0.32);
+  box-shadow: 0 20px 48px rgba(71, 44, 75, 0.16);
+}
+
+.halloween-season .feature-icon {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(205, 168, 107, 0.38);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffaf2, #eee1d0);
+  box-shadow: 0 6px 18px rgba(103, 70, 63, 0.12), 0 0 0 5px rgba(205, 168, 107, 0.08);
+  filter: none;
+  color: #8b6039;
+}
+
+.halloween-season .feature-icon .catalog-glyph {
+  width: 32px;
+  height: 32px;
+}
+
+.halloween-season .feature-title {
+  color: #3b2d3c;
+}
+
+.halloween-season .feature-desc {
+  color: #685b68;
+}
+
+.halloween-season .contact-section {
+  border-top: 1px solid rgba(240, 220, 181, 0.35);
+  background:
+    radial-gradient(ellipse at 9% 0%, rgba(189, 112, 75, 0.22), transparent 35%),
+    radial-gradient(ellipse at 92% 92%, rgba(116, 129, 103, 0.2), transparent 37%),
+    linear-gradient(135deg, #241d2a 0%, #382c3d 55%, #302b32 100%);
+}
+
+.halloween-season .contact-section::before,
+.halloween-season .contact-section::after {
+  display: none;
+}
+
+.halloween-season .contact-section::before {
+  display: block;
+  width: 112%;
+  height: 92px;
+  top: -44px;
+  left: -6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 24% 70%, rgba(255, 250, 242, 0.2), transparent 34%),
+    radial-gradient(ellipse at 72% 62%, rgba(240, 220, 181, 0.14), transparent 38%);
+  filter: blur(18px);
+  opacity: 0.82;
+  animation: none;
+}
+
+.halloween-season .footer-logo {
+  border-color: rgba(240, 220, 181, 0.65);
+  box-shadow: 0 0 0 6px rgba(240, 220, 181, 0.08), 0 12px 34px rgba(12, 9, 16, 0.28);
+}
+
+.halloween-season .footer-brand-title {
+  background: linear-gradient(90deg, #dda477, #f0dcb5 52%, #fffaf2);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.halloween-season .footer-socials a {
+  border-color: rgba(240, 220, 181, 0.24);
+  background: rgba(255, 250, 242, 0.06);
+}
+
+.halloween-season .footer-socials a:hover {
+  border-color: #f0dcb5;
+  background: rgba(189, 112, 75, 0.22);
+  box-shadow: 0 8px 22px rgba(12, 9, 16, 0.25);
+}
+
+.halloween-season .footer-heading {
+  color: #f0dcb5;
+}
+
+.halloween-season .footer-heading::after {
+  width: 48px;
+  background: linear-gradient(90deg, #bd704b, #cda86b, transparent);
+}
+
+.halloween-season .links-col a:hover {
+  color: #f0dcb5;
+}
+
+.halloween-season .contact-col .icon {
+  display: inline-flex;
+  align-items: center;
+  color: #d7b584;
+  filter: none;
+}
+
+.halloween-season .contact-col .catalog-glyph {
+  width: 19px;
+  height: 19px;
+}
+
+.halloween-season .footer-bottom {
+  border-top-color: rgba(240, 220, 181, 0.14);
+  background: rgba(18, 15, 22, 0.26);
+}
+
+.halloween-season .footer-bottom p,
+.halloween-season .footer-flower {
+  color: rgba(240, 220, 181, 0.72);
+}
+
+@media (max-width: 700px) {
+  .halloween-season .feature-card {
+    border-radius: 18px;
+  }
+
+  .halloween-season .feature-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halloween-season .contact-section::before,
+  .halloween-season .contact-section::after {
+    animation: none;
+  }
+}

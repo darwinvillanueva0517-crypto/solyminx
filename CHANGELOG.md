@@ -6,6 +6,32 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 
 ## 📜 Version History
 
+### 🏷️ Solyminx Brochure v1.2.6 (November 1 Memorial Collection)
+*   **Release Date:** October 25, 2026
+*   **Key Changes:**
+    *   **Flowers of Remembrance:** Adds a dedicated, respectful November 1 showcase above Best Sellers with up to four featured arrangements.
+    *   **Live Catalog Selection:** Reads the `isNovemberFeatured` flag from Firestore, so products can be added or removed from the section through Catalog Manager without editing code.
+    *   **Ready-to-Fill Display:** The November 1 area remains visible as an elegant blank showcase until arrangements are selected in Catalog Manager.
+    *   **Halloween Theme Integration:** During October, the memorial showcase uses the same midnight-plum, candlelight-gold palette as the surrounding seasonal catalog, while keeping its normal memorial design outside Halloween season.
+    *   **Unified Plum Card Theme:** All four seasonal cards use the same rich plum surface, rose-copper double frame, peach price treatment, centered ivory typography, and matching outlined call to action.
+    *   **Catalog-Wide Theme System:** Extends the same plum, rose-copper, peach and ivory product treatment to Best Sellers, every main Collection card, and the product-detail modal—not only the November 1 showcase.
+    *   **Framed Bouquet Photography:** Insets every November product image inside its gold border with consistent rounded clipping and visible plum breathing space, including a tighter mobile treatment.
+    *   **Responsive Presentation:** Adds polished two-column mobile cards, accessible product buttons, lazy-loaded images, sale pricing, availability labels, and reduced-motion support.
+    *   **Centered Showcase Cards:** Gives every November arrangement equal visual importance with dominant imagery, centered typography, floating price pills, refined gold framing, and a stronger full-width call to action.
+
+---
+
+### 🏷️ Solyminx Brochure v1.2.5 (Midnight Bloom Halloween Theme)
+*   **Release Date:** October 24, 2026
+*   **Key Changes:**
+    *   **Seasonal Midnight Garden Design:** Adds a plum, amber, cream and muted sage October palette while preserving the existing bouquet photos and Solyminx identity.
+    *   **Original Catalog Copy Preserved:** Keeps the existing hero, best-seller and collection wording while applying the seasonal visual treatment.
+    *   **Automatic Season Timing:** The Halloween styling appears during October and returns to the regular look in November.
+    *   **Responsive Styling:** Preserves the catalog's mobile layout and honors reduced-motion preferences.
+    *   **Low-Mode Lightweight Slideshow:** Replaces the fixed low-performance hero still with a slow four-image rotation that keeps only one image mounted, preloads only the next image, and uses a short opacity fade without restoring video or continuous animation.
+
+---
+
 ### 🏷️ Solyminx Brochure v1.2.4 (Catalog Maintenance Mode & Luxury Floral Down Screen)
 *   **Release Date:** September 1, 2026
 *   **Key Changes:**

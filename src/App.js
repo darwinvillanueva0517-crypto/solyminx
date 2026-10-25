@@ -1,5 +1,15 @@
 import { useEffect, useState, useMemo } from 'react';
 import './App.css';
+import useAdaptivePerformance from './useAdaptivePerformance';
+import NovemberMemorialSection from './november/NovemberMemorialSection';
+import {
+  BouquetWebAccent,
+  CatalogGlyph,
+  HeroCornerWeb,
+  SeasonalCorners,
+  SeasonalDrift,
+  isHalloweenThemeActive,
+} from './halloween';
 import { db } from './firebase';
 import { collection, onSnapshot, query, doc } from 'firebase/firestore';
 
@@ -50,11 +60,11 @@ const MANUAL_BEST_SELLERS = [
   "Nami Bouquet 4"
 ];
 
-function CatalogMaintenanceView({ status }) {
+function CatalogMaintenanceView({ status, isHalloweenSeason }) {
   return (
-    <div className="maintenance-page-wrapper">
-      {/* Floating petal background */}
-      <div className="petal-decoration" aria-hidden="true">
+    <div className={`maintenance-page-wrapper${isHalloweenSeason ? ' halloween-season' : ''}`}>
+      {/* Floating seasonal background */}
+      {!isHalloweenSeason && <div className="petal-decoration" aria-hidden="true">
         {petalData.map((p, i) => (
           <span
             key={i}
@@ -64,7 +74,9 @@ function CatalogMaintenanceView({ status }) {
             {p.char}
           </span>
         ))}
-      </div>
+      </div>}
+      {isHalloweenSeason && <HeroCornerWeb />}
+      {isHalloweenSeason && <SeasonalDrift />}
 
       <div className="maintenance-ambient-glow glow-1" />
       <div className="maintenance-ambient-glow glow-2" />
@@ -78,9 +90,9 @@ function CatalogMaintenanceView({ status }) {
 
         {/* Status Badge */}
         <div className="maintenance-badge">
-          <span className="maintenance-badge-icon">🌸</span>
+          <span className="maintenance-badge-icon">{isHalloweenSeason ? <CatalogGlyph name="pumpkin" /> : '🌸'}</span>
           <span>Catalog Under Maintenance</span>
-          <span className="maintenance-badge-sparkle">✨</span>
+          <span className="maintenance-badge-sparkle">{isHalloweenSeason ? <CatalogGlyph name="star" /> : '✨'}</span>
         </div>
 
         {/* Headlines */}
@@ -95,7 +107,7 @@ function CatalogMaintenanceView({ status }) {
         {/* Elegant Divider */}
         <div className="maintenance-divider">
           <div className="maintenance-line" />
-          <span className="maintenance-flower-symbol">🌷</span>
+          <span className="maintenance-flower-symbol">{isHalloweenSeason ? <CatalogGlyph name="moon" /> : '🌷'}</span>
           <div className="maintenance-line" />
         </div>
 
@@ -135,17 +147,17 @@ function CatalogMaintenanceView({ status }) {
         {/* Store Highlights Card */}
         <div className="maintenance-info-bar">
           <div className="maintenance-info-item">
-            <span className="info-icon">📍</span>
+            <span className="info-icon">{isHalloweenSeason ? <CatalogGlyph name="pin" /> : '📍'}</span>
             <span className="info-text">Silang, Cavite</span>
           </div>
           <div className="maintenance-info-dot">•</div>
           <div className="maintenance-info-item">
-            <span className="info-icon">🕐</span>
+            <span className="info-icon">{isHalloweenSeason ? <CatalogGlyph name="clock" /> : '🕐'}</span>
             <span className="info-text">Mon – Sun, 9 AM – 7 PM</span>
           </div>
           <div className="maintenance-info-dot">•</div>
           <div className="maintenance-info-item">
-            <span className="info-icon">🎀</span>
+            <span className="info-icon">{isHalloweenSeason ? <CatalogGlyph name="bow" /> : '🎀'}</span>
             <span className="info-text">Custom Orders Available</span>
           </div>
         </div>
@@ -165,12 +177,15 @@ function CatalogMaintenanceView({ status }) {
 }
 
 function App() {
+  const isHalloweenSeason = isHalloweenThemeActive();
+  const isLowPerformance = useAdaptivePerformance();
   const [bouquets, setBouquets] = useState(hardcodedBouquets);
   const [sortOrder, setSortOrder] = useState('default');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBouquet, setSelectedBouquet] = useState(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isLowSlideVisible, setIsLowSlideVisible] = useState(true);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   // Real-time catalog down / maintenance status
@@ -227,6 +242,7 @@ function App() {
            price: data.price,
            salePrice: data.salePrice || '',
            isBestSeller: data.isBestSeller || false,
+           isNovemberFeatured: data.isNovemberFeatured || false,
            isAvailable: data.isAvailable !== false && !data.isSoldOut,
            image: data.image,
            mainFlowers: data.mainFlowers || [],
@@ -264,7 +280,7 @@ function App() {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  const slideshowImages = [
+  const slideshowImages = useMemo(() => [
     process.env.PUBLIC_URL + '/images/Nami Bouquet (2).jfif',      // Nami 2 (UNANG LALABAS)
     process.env.PUBLIC_URL + '/images/Munchkin Bouquet (5).jfif', // Munchkin 8
     process.env.PUBLIC_URL + '/images/Munchkin Bouquet (6).jfif', // Munchkin 9
@@ -273,16 +289,53 @@ function App() {
     process.env.PUBLIC_URL + '/images/Soft Thumbelina bouquet (3).jfif', // Soft 3
     process.env.PUBLIC_URL + '/images/Veto (4).jfif',             // Veto 4
     process.env.PUBLIC_URL + '/images/Spring Thumbelina bouquet (1).jfif' // Spring 1
-  ];
+  ], []);
 
   useEffect(() => {
-    if (!videoLoaded) {
+    if (!videoLoaded && !isLowPerformance) {
       const interval = setInterval(() => {
         setCurrentSlide(prev => (prev + 1) % slideshowImages.length);
       }, 2500);
       return () => clearInterval(interval);
     }
-  }, [videoLoaded, slideshowImages.length]);
+  }, [videoLoaded, slideshowImages.length, isLowPerformance]);
+
+  useEffect(() => {
+    if (!isLowPerformance) {
+      setIsLowSlideVisible(true);
+      return undefined;
+    }
+
+    let cancelled = false;
+    let fadeTimer;
+    let swapStarted = false;
+    const lowSlideCount = Math.min(4, slideshowImages.length);
+    const nextIndex = (currentSlide + 1) % lowSlideCount;
+    const changeTimer = setTimeout(() => {
+      const nextImage = new Image();
+      const swapImage = () => {
+        if (cancelled || swapStarted) return;
+        swapStarted = true;
+        setIsLowSlideVisible(false);
+        fadeTimer = setTimeout(() => {
+          if (cancelled) return;
+          setCurrentSlide(nextIndex);
+          setIsLowSlideVisible(true);
+        }, 360);
+      };
+
+      nextImage.onload = swapImage;
+      nextImage.onerror = swapImage;
+      nextImage.src = slideshowImages[nextIndex];
+      if (nextImage.complete) swapImage();
+    }, 6500);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(changeTimer);
+      clearTimeout(fadeTimer);
+    };
+  }, [currentSlide, isLowPerformance, slideshowImages]);
 
   useScrollReveal([sortOrder, searchQuery]);
 
@@ -326,15 +379,24 @@ function App() {
     return results.slice(0, 2);
   }, [bouquets]);
 
+  const novemberFlowers = useMemo(
+    () => bouquets.filter(bouquet => bouquet.isNovemberFeatured).slice(0, 4),
+    [bouquets]
+  );
+  const novemberPreviewFlowers = useMemo(() => {
+    if (novemberFlowers.length > 0) return novemberFlowers;
+    return process.env.NODE_ENV !== 'production' ? bouquets.slice(0, 4) : [];
+  }, [bouquets, novemberFlowers]);
+
   // If Catalog is marked as DOWN by Solyminx Admin, show the Maintenance screen
   if (catalogStatus.isDown) {
-    return <CatalogMaintenanceView status={catalogStatus} />;
+    return <CatalogMaintenanceView status={catalogStatus} isHalloweenSeason={isHalloweenSeason} />;
   }
 
   return (
-    <div className="brochure">
-      {/* Floating petal background */}
-      <div className="petal-decoration" aria-hidden="true">
+    <div className={`brochure${isHalloweenSeason ? ' halloween-season' : ''}${isLowPerformance ? ' low-performance-mode' : ''}`}>
+      {/* Floating seasonal decoration */}
+      {!isHalloweenSeason && <div className="petal-decoration" aria-hidden="true">
         {petalData.map((p, i) => (
           <span
             key={i}
@@ -344,12 +406,18 @@ function App() {
             {p.char}
           </span>
         ))}
-      </div>
+      </div>}
 
       {/* ===== HERO ===== */}
       <section className="hero" id="hero">
-        {/* Slideshow while video is loading */}
-        {!videoLoaded && (
+        {/* Low mode keeps one lightweight image mounted and swaps it slowly. */}
+        {isLowPerformance ? (
+          <div
+            className={`hero-static-bg ${isLowSlideVisible ? 'is-visible' : 'is-fading'}`}
+            style={{ backgroundImage: `url("${slideshowImages[currentSlide % Math.min(4, slideshowImages.length)]}")` }}
+            aria-hidden="true"
+          />
+        ) : !videoLoaded && (
           <div className="hero-slideshow">
             {slideshowImages.map((img, idx) => (
               <div
@@ -361,7 +429,7 @@ function App() {
           </div>
         )}
 
-        <video
+        {!isLowPerformance && <video
           className={`hero-video-bg ${videoLoaded ? 'loaded' : ''}`}
           autoPlay
           muted
@@ -384,8 +452,11 @@ function App() {
           <source src={process.env.PUBLIC_URL + '/images/vid2.MOV'} type="video/quicktime" />
           <source src={process.env.PUBLIC_URL + '/images/vid2.MOV'} type="video/mp4" />
           Your browser does not support the video tag.
-        </video>
+        </video>}
         <div className="hero-overlay" aria-hidden="true" />
+
+        {isHalloweenSeason && <HeroCornerWeb />}
+        {isHalloweenSeason && <SeasonalDrift />}
 
         <div className="hero-content">
           <img src={logo} alt="Flower Shop Logo" className="hero-logo" />
@@ -400,7 +471,7 @@ function App() {
 
           <div className="hero-divider" aria-hidden="true">
             <div className="hero-divider-line" />
-            <span className="hero-divider-icon">🌸</span>
+            <span className="hero-divider-icon">{isHalloweenSeason ? <CatalogGlyph name="pumpkin" /> : '🌸'}</span>
             <div className="hero-divider-line" />
           </div>
 
@@ -423,9 +494,16 @@ function App() {
         </p>
       </div>
 
+      <NovemberMemorialSection
+        bouquets={novemberPreviewFlowers}
+        isPreviewSample={novemberFlowers.length === 0 && novemberPreviewFlowers.length > 0}
+        onSelect={setSelectedBouquet}
+      />
+
       {/* ===== BEST SELLERS ===== */}
       {bestSellers.length > 0 && (
         <section className="best-sellers-section reveal" id="best-sellers">
+          {isHalloweenSeason && <SeasonalCorners />}
           <div className="bs-header">
             <span className="bs-label">Highly Recommended</span>
             <h2 className="bs-title">Our <em>Best Sellers</em></h2>
@@ -441,6 +519,7 @@ function App() {
                 onClick={() => setSelectedBouquet(bouquet)}
               >
                 <div className="bs-image-wrap">
+                  {isHalloweenSeason && index === 1 && <BouquetWebAccent side="right" depth="deep" />}
                   {bouquet.isBestSeller && (
                     <div className="bs-badge">🔥 Best Seller</div>
                   )}
@@ -492,13 +571,13 @@ function App() {
             Lovingly crafted arrangements, each with a unique personality and price to match every occasion.
           </p>
           <div className="section-underline" aria-hidden="true">
-            <span>🌷</span>
+            <span>{isHalloweenSeason ? <CatalogGlyph name="moon" /> : '🌷'}</span>
           </div>
         </div>
 
         <div className="controls-container reveal">
           <div className="search-wrapper">
-            <span className="search-icon">🔍</span>
+            <span className="search-icon" aria-hidden="true">{isHalloweenSeason ? <CatalogGlyph name="search" /> : '🔍'}</span>
             <input
               type="text"
               placeholder="Search bouquets or flowers..."
@@ -576,6 +655,12 @@ function App() {
                 onClick={() => setSelectedBouquet(bouquet)}
                 style={{ cursor: 'pointer' }}
               >
+                {isHalloweenSeason && index % 6 === 1 && (
+                  <BouquetWebAccent
+                    side={Math.floor(index / 6) % 2 === 0 ? 'left' : 'right'}
+                    depth={Math.floor(index / 6) % 3 === 1 ? 'deep' : 'standard'}
+                  />
+                )}
                 {bouquet.isBestSeller && (
                   <div className="product-badge-bestseller">🔥 Best Seller</div>
                 )}
@@ -641,18 +726,19 @@ function App() {
 
       {/* ===== FEATURES ===== */}
       <section className="features-section" id="why-us">
+        {isHalloweenSeason && <SeasonalCorners />}
         <div className="features-inner">
           <div className="section-header reveal">
             <span className="section-label">Why Choose Us</span>
             <h2 className="section-title">Flowers crafted with <em>passion</em></h2>
             <div className="section-underline" aria-hidden="true">
-              <span>🌿</span>
+              <span>{isHalloweenSeason ? <CatalogGlyph name="star" /> : '🌿'}</span>
             </div>
           </div>
           <div className="features-grid">
             {features.map((f, i) => (
               <div key={i} className={`feature-card reveal reveal-delay-${i + 1}`}>
-                <span className="feature-icon">{f.icon}</span>
+                <span className="feature-icon" aria-hidden="true">{isHalloweenSeason ? <CatalogGlyph name={['flower', 'bow', 'star', 'truck'][i]} /> : f.icon}</span>
                 <h3 className="feature-title">{f.title}</h3>
                 <p className="feature-desc">{f.desc}</p>
               </div>
@@ -664,6 +750,7 @@ function App() {
 
       {/* ===== CONTACT / FOOTER ===== */}
       <footer className="contact-section" id="contact">
+        {isHalloweenSeason && <SeasonalCorners />}
         <div className="footer-layout">
           {/* Column 1: Brand & Socials */}
           <div className="footer-col brand-col">
@@ -701,22 +788,22 @@ function App() {
             <h4 className="footer-heading">Get in Touch</h4>
             <ul className="footer-contact-list">
               <li>
-                <span className="icon">📍</span> Silang, Cavite
+                <span className="icon" aria-hidden="true">{isHalloweenSeason ? <CatalogGlyph name="pin" /> : '📍'}</span> Silang, Cavite
               </li>
               <li>
-                <span className="icon">🕐</span> Mon – Sun, 9:00 AM – 7:00 PM
+                <span className="icon" aria-hidden="true">{isHalloweenSeason ? <CatalogGlyph name="clock" /> : '🕐'}</span> Mon – Sun, 9:00 AM – 7:00 PM
               </li>
               <li>
-                <span className="icon">💌</span> Available on request
+                <span className="icon" aria-hidden="true">{isHalloweenSeason ? <CatalogGlyph name="mail" /> : '💌'}</span> Available on request
               </li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span className="footer-flower">🌸</span>
+          <span className="footer-flower" aria-hidden="true">{isHalloweenSeason ? <CatalogGlyph name="moon" /> : '🌸'}</span>
           <p>© 2026 Solyminx Flower Shop · Crafted with elegance</p>
-          <span className="footer-flower">🌸</span>
+          <span className="footer-flower" aria-hidden="true">{isHalloweenSeason ? <CatalogGlyph name="star" /> : '🌸'}</span>
         </div>
       </footer>
 
@@ -728,6 +815,7 @@ function App() {
             <button className="image-modal-close" onClick={() => setSelectedBouquet(null)}>✕</button>
             <div className="image-modal-content">
               <div className="image-modal-image-wrap" style={{ position: 'relative' }}>
+                {isHalloweenSeason && <BouquetWebAccent side="right" />}
                 {selectedBouquet.isBestSeller && (
                   <div className="modal-bestseller-badge">🔥 Best Seller</div>
                 )}

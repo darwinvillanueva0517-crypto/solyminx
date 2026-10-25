@@ -102,6 +102,25 @@
   opacity: 1;
 }
 
+.hero-static-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: black;
+  background-position: center;
+  background-size: cover;
+  opacity: 1;
+  transition: opacity 0.36s ease-out;
+}
+
+.hero-static-bg.is-fading {
+  opacity: 0.16;
+}
+
+.hero-static-bg.is-visible {
+  opacity: 1;
+}
+
 /* Slideshow while loading */
 .hero-slideshow {
   position: absolute;
@@ -121,6 +140,41 @@
 
 .hero-slide.active {
   opacity: 1;
+}
+
+/* Automatically enabled after sustained low FPS on a phone/tablet. */
+.low-performance-mode *,
+.low-performance-mode *::before,
+.low-performance-mode *::after {
+  animation: none !important;
+}
+
+.low-performance-mode .petal-decoration,
+.low-performance-mode .seasonal-drift {
+  display: none !important;
+}
+
+.low-performance-mode .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.low-performance-mode .hero-slide,
+.low-performance-mode .product-card,
+.low-performance-mode .bs-card,
+.low-performance-mode .feature-item {
+  transition: none;
+}
+
+.low-performance-mode .bouquet-web-spider {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-static-bg {
+    transition: none;
+  }
 }
 
 .hero-overlay {
@@ -1678,6 +1732,7 @@
   color: white;
   transform: rotate(90deg);
 }
+
 
 @keyframes modalZoomIn {
   from {

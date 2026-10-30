@@ -78,24 +78,29 @@ export function HeroCornerWeb() {
     'M151 132 Q139 147 126 159',
   ];
   return (
-    <svg className="hero-corner-web" viewBox="0 0 240 210" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id={gradientId} cx={hub.x} cy={hub.y} r="285" gradientUnits="userSpaceOnUse">
-          <stop offset="0.42" stopColor="white" />
-          <stop offset="0.78" stopColor="white" stopOpacity="0.86" />
-          <stop offset="1" stopColor="white" stopOpacity="0" />
-        </radialGradient>
-        <mask id={maskId}><rect width="240" height="210" fill={`url(#${gradientId})`} stroke="none" /></mask>
-      </defs>
-      <g mask={`url(#${maskId})`}>
-        <g stroke="rgba(24, 17, 30, 0.25)" strokeWidth="1.55">
-          {[...rays, ...rings, ...brokenThreads].map((d, i) => <path key={i} d={d} vectorEffect="non-scaling-stroke" />)}
+    <>
+      <svg className="hero-corner-web" viewBox="0 0 240 210" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id={gradientId} cx={hub.x} cy={hub.y} r="285" gradientUnits="userSpaceOnUse">
+            <stop offset="0.42" stopColor="white" />
+            <stop offset="0.78" stopColor="white" stopOpacity="0.86" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id={maskId}><rect width="240" height="210" fill={`url(#${gradientId})`} stroke="none" /></mask>
+        </defs>
+        <g mask={`url(#${maskId})`}>
+          <g stroke="rgba(24, 17, 30, 0.25)" strokeWidth="1.55">
+            {[...rays, ...rings, ...brokenThreads].map((d, i) => <path key={i} d={d} vectorEffect="non-scaling-stroke" />)}
+          </g>
+          <g strokeWidth="0.62" opacity="0.76">{rays.map((d, i) => <path key={i} d={d} vectorEffect="non-scaling-stroke" />)}</g>
+          <g strokeWidth="0.78">{rings.map((d, i) => <path key={i} d={d} opacity={0.96 - i * 0.035} vectorEffect="non-scaling-stroke" />)}</g>
+          <g strokeWidth="0.5" opacity="0.56">{brokenThreads.map((d, i) => <path key={i} d={d} vectorEffect="non-scaling-stroke" />)}</g>
         </g>
-        <g strokeWidth="0.62" opacity="0.76">{rays.map((d, i) => <path key={i} d={d} vectorEffect="non-scaling-stroke" />)}</g>
-        <g strokeWidth="0.78">{rings.map((d, i) => <path key={i} d={d} opacity={0.96 - i * 0.035} vectorEffect="non-scaling-stroke" />)}</g>
-        <g strokeWidth="0.5" opacity="0.56">{brokenThreads.map((d, i) => <path key={i} d={d} vectorEffect="non-scaling-stroke" />)}</g>
-      </g>
-    </svg>
+      </svg>
+      <span className="hero-corner-spider" aria-hidden="true">
+        <SpiderArtwork className="hero-corner-spider-artwork" />
+      </span>
+    </>
   );
 }
 
@@ -131,7 +136,6 @@ export function BouquetWebAccent({ side = 'left', depth = 'standard' }) {
         <path d="M9 31Q22 29 30 20M24 50Q40 48 49 36M43 66Q58 63 71 57M17 86Q39 81 57 71" />
         <path className="bouquet-web-thread" d="M71 57Q73 72 77 88" />
       </svg>
-      <span className="bouquet-web-spider"><SpiderArtwork className="bouquet-web-spider-artwork" /></span>
     </span>
   );
 }

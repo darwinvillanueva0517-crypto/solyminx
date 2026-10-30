@@ -1,0 +1,36 @@
+/* Shared fallbacks for phones and low-spec desktop/laptop computers. */
+.low-performance-mode .product-card,
+.low-performance-mode .bs-card,
+.low-performance-mode .november-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+  transition: none !important;
+}
+
+.low-performance-mode .product-card:hover,
+.low-performance-mode .bs-card:hover,
+.low-performance-mode .november-card:hover,
+.low-performance-mode .november-card:hover .november-image-wrap img {
+  transform: none !important;
+}
+
+.low-performance-mode .image-modal-overlay,
+.low-performance-mode .search-input,
+.low-performance-mode .sort-dropdown,
+.low-performance-mode .product-badge,
+.low-performance-mode .halloween-search-sort-bar {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.low-performance-mode .november-glow,
+.low-performance-mode .maintenance-ambient-glow {
+  display: none !important;
+}
+
+.low-performance-mode .product-card,
+.low-performance-mode .bs-card,
+.low-performance-mode .november-card,
+.low-performance-mode .image-modal-container {
+  box-shadow: 0 4px 14px rgba(18, 12, 22, 0.16) !important;
+}

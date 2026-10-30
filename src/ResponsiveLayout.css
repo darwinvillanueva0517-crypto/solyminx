@@ -1,0 +1,96 @@
+/* Compact desktop layout for 1366x768 laptops and Windows display scaling. */
+@media (min-width: 901px) and (max-width: 1200px),
+       (min-width: 901px) and (max-height: 820px) {
+  .brochure .hero {
+    min-height: 100vh;
+    padding: 34px 20px 46px;
+  }
+
+  .brochure .hero-logo {
+    width: 102px;
+    height: 102px;
+    padding: 10px;
+    margin-bottom: 20px;
+  }
+
+  .brochure .hero-tagline {
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+  }
+
+  .brochure .hero-title {
+    margin-bottom: 13px;
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    line-height: 1.04;
+  }
+
+  .brochure .hero-subtitle {
+    max-width: 600px;
+    margin-bottom: 24px;
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .brochure .hero-divider {
+    margin-bottom: 28px;
+  }
+
+  .brochure .hero-scroll-hint {
+    bottom: 16px;
+  }
+
+  .brochure .intro-strip {
+    padding-block: 28px;
+  }
+
+  .brochure .november-memorial-section,
+  .brochure .best-sellers-section,
+  .brochure .products-section,
+  .brochure .features-section {
+    padding-top: 62px;
+    padding-bottom: 62px;
+  }
+
+  .brochure .november-header,
+  .brochure .bs-header,
+  .brochure .section-header {
+    margin-bottom: 30px;
+  }
+
+  .brochure .november-header h2,
+  .brochure .bs-title,
+  .brochure .section-title {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+  }
+
+  .brochure .november-grid,
+  .brochure .bs-grid {
+    max-width: 920px;
+    gap: 20px;
+  }
+
+  .brochure .november-image-wrap {
+    height: 270px;
+  }
+
+  .brochure .november-card-body {
+    min-height: 210px;
+    padding: 20px 22px 22px;
+  }
+
+  .brochure .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 300px));
+    justify-content: center;
+    gap: 16px;
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  .brochure .product-card-body {
+    padding: 20px 18px 22px;
+  }
+
+  .brochure .features-grid {
+    gap: 18px;
+  }
+}

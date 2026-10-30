@@ -6,6 +6,17 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 
 ## 📜 Version History
 
+### 🏷️ Solyminx Brochure v1.2.9 (Adaptive Laptop Performance & Responsive Preview)
+*   **Release Date:** October 30, 2026
+*   **Key Changes:**
+    *   **Low-Spec Laptop Protection:** Detects common compact 8 GB laptop configurations before mounting the hero video and immediately switches them to the lighter static-image experience.
+    *   **Desktop FPS Fallback:** Extends frame-rate monitoring beyond phones and tablets, reacting quickly to severe or sustained laptop/desktop rendering slowdown.
+    *   **Lightweight Catalog Rendering:** Reduces blur, shadow, hover and animation work in Low Mode while deferring off-screen bouquet cards for smoother scrolling.
+    *   **Compact Laptop Layout:** Adds a polished responsive treatment for 1366×768 screens and Windows display scaling without shrinking or blurring the entire website.
+    *   **Local Responsive Preview:** Restores development-only PC, 1366×768 Laptop, Mobile and Low Mode preview controls while keeping the deployed catalog free of the preview toolbar.
+    *   **Focused Halloween Spider Detail:** Keeps one spider attached to the upper-right hero web and removes repeated spiders from lower product cards and the product modal.
+    *   **Regression Coverage:** Adds tests for the single-spider rule, responsive laptop preview, forced Low Mode, capable desktop behavior, and 4 GB/8 GB laptop detection.
+
 ### 🏷️ Solyminx Brochure v1.2.8 (November Poster Image Fit)
 *   **Release Date:** October 25, 2026
 *   **Key Changes:**

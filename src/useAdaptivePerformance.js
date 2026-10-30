@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import './PerformanceMode.css';
+import './ResponsiveLayout.css';
 
 const SESSION_KEY = 'solyminx-low-performance';
 
@@ -10,19 +12,45 @@ function hasStoredFallback() {
   }
 }
 
+function mediaMatches(query) {
+  return typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
+}
+
+export function hasImmediateLowPerformanceHint() {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+
+  const params = new URLSearchParams(window.location.search);
+  const forcedLowMode = params.get('performance') === 'low';
+  const reducedMotion = mediaMatches('(prefers-reduced-motion: reduce)');
+  const compactViewport = mediaMatches('(max-width: 900px)');
+  const compactLaptopViewport = mediaMatches('(min-width: 901px) and (max-width: 1440px) and (max-height: 900px)');
+  const mobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const memory = Number(navigator.deviceMemory || 0);
+  const cores = Number(navigator.hardwareConcurrency || 0);
+
+  // Start in the lighter mode before mounting the video on clearly constrained
+  // hardware. This includes common 8 GB, 1366x768 laptop configurations.
+  const constrainedMemory = memory > 0 && memory <= 4;
+  const constrainedProcessor = cores > 0 && cores <= 2;
+  const constrainedMobileProcessor = (compactViewport || mobileDevice) && cores > 0 && cores <= 4;
+  const constrainedLaptop = compactLaptopViewport && memory > 0 && memory <= 8;
+  const unknownMemoryLaptop = compactLaptopViewport && memory === 0 && cores > 0 && cores <= 4;
+
+  return forcedLowMode
+    || reducedMotion
+    || constrainedMemory
+    || constrainedProcessor
+    || constrainedMobileProcessor
+    || constrainedLaptop
+    || unknownMemoryLaptop;
+}
+
 export default function useAdaptivePerformance() {
-  const [isLowPerformance, setIsLowPerformance] = useState(hasStoredFallback);
+  const [isLowPerformance, setIsLowPerformance] = useState(
+    () => hasStoredFallback() || hasImmediateLowPerformanceHint()
+  );
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const forcedLowMode = params.get('performance') === 'low';
-    const mediaMatches = query => (
-      typeof window.matchMedia === 'function' && window.matchMedia(query).matches
-    );
-    const reducedMotion = mediaMatches('(prefers-reduced-motion: reduce)');
-    const mobileViewport = mediaMatches('(max-width: 900px)');
-    const mobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-
     const enableFallback = () => {
       setIsLowPerformance(true);
       try {
@@ -32,23 +60,7 @@ export default function useAdaptivePerformance() {
       }
     };
 
-    if (forcedLowMode) {
-      setIsLowPerformance(true);
-      return undefined;
-    }
-
-    if (reducedMotion || hasStoredFallback()) {
-      enableFallback();
-      return undefined;
-    }
-
-    if (!mobileViewport && !mobileDevice) return undefined;
-
-    // Very constrained devices start in the lighter mode instead of waiting
-    // for an already-slow animation sample to finish.
-    const memory = Number(navigator.deviceMemory || 0);
-    const cores = Number(navigator.hardwareConcurrency || 0);
-    if ((memory && memory <= 2) || (cores && cores <= 2)) {
+    if (hasImmediateLowPerformanceHint() || hasStoredFallback()) {
       enableFallback();
       return undefined;
     }
@@ -92,12 +104,19 @@ export default function useAdaptivePerformance() {
       if (frameTime > 34) slowFrames += 1;
       if (frameTime > 70) verySlowFrames += 1;
 
-      // Two consecutive three-second slow windows are required, so a single
-      // loading hitch or scroll event does not permanently disable motion.
-      if (elapsed >= 3000) {
+      // Severe jank should stop the video quickly instead of waiting for two
+      // complete samples.
+      if (elapsed >= 1200 && verySlowFrames >= 4) {
+        enableFallback();
+        return;
+      }
+
+      // Measure phones and PCs alike. Two consecutive windows avoid switching
+      // modes because of one loading hitch while still reacting within seconds.
+      if (elapsed >= 1800) {
         const fps = measuredFrames / (elapsed / 1000);
         const slowRatio = measuredFrames ? slowFrames / measuredFrames : 0;
-        const windowIsSlow = fps < 42 || slowRatio > 0.26 || verySlowFrames >= 4;
+        const windowIsSlow = fps < 50 || slowRatio > 0.18 || verySlowFrames >= 2;
         consecutiveSlowWindows = windowIsSlow ? consecutiveSlowWindows + 1 : 0;
 
         if (consecutiveSlowWindows >= 2) {

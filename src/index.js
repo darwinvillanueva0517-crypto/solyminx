@@ -5,9 +5,16 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
+const isPreviewFrame = new URLSearchParams(window.location.search).get('preview') === 'embed';
+const showResponsivePreview = process.env.NODE_ENV !== 'production' && !isPreviewFrame;
+// Local development renders the preview shell; production renders App directly.
+const ResponsivePreview = showResponsivePreview
+  ? require('./ResponsivePreview').default
+  : null;
+
 root.render(
   <React.StrictMode>
-    <App />
+    {showResponsivePreview ? <ResponsivePreview /> : <App />}
   </React.StrictMode>
 );
 

@@ -157,37 +157,43 @@
   opacity: 0.76;
 }
 
-.halloween-season .bouquet-web-spider {
+.halloween-season .hero-corner-spider {
   position: absolute;
-  top: 72px;
-  left: 66px;
-  width: 21px;
-  height: 23px;
+  top: clamp(54px, 8vw, 96px);
+  right: clamp(58px, 9vw, 126px);
+  z-index: 3;
+  width: clamp(21px, 2.3vw, 31px);
+  height: clamp(23px, 2.55vw, 34px);
   color: #251d2a;
   filter: drop-shadow(0 0 1.4px rgba(255, 244, 219, 0.95)) drop-shadow(0 2px 2px rgba(22, 15, 25, 0.5));
-  transform: rotate(-10deg);
+  transform: rotate(7deg);
   transform-origin: center;
   animation: bouquetSpiderPerch 6.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.halloween-season .bouquet-web-spider-artwork {
+.halloween-season .hero-corner-spider::before {
+  content: '';
+  position: absolute;
+  right: 50%;
+  bottom: calc(100% - 2px);
+  width: 1px;
+  height: clamp(24px, 4vw, 56px);
+  background: linear-gradient(to bottom, rgba(250, 239, 218, 0.18), rgba(250, 239, 218, 0.78));
+}
+
+.halloween-season .hero-corner-spider-artwork {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.halloween-season .bouquet-web-accent--deep .bouquet-web-spider {
-  top: 79px;
-  left: 55px;
-  transform: rotate(7deg);
-}
-
-.halloween-season .bouquet-web-spider .spider-leg-outline {
+.halloween-season .hero-corner-spider .spider-leg-outline {
   stroke: rgba(248, 229, 198, 0.72);
   stroke-width: 3px;
 }
 
-.halloween-season .bouquet-web-spider .spider-legs {
+.halloween-season .hero-corner-spider .spider-legs {
   stroke-width: 1.8px;
 }
 
@@ -202,10 +208,15 @@
     display: none;
   }
 
-  .halloween-season .bouquet-web-spider {
+  .halloween-season .hero-corner-spider {
     animation: none;
   }
 
+}
+
+.low-performance-mode.halloween-season .hero-corner-spider {
+  animation: none;
+  transform: rotate(7deg);
 }
 
 .halloween-season .hero-corner-web {
@@ -1397,16 +1408,11 @@
     height: 82px;
   }
 
-  .halloween-season .bouquet-web-spider {
-    top: 55px;
-    left: 51px;
-    width: 16px;
-    height: 18px;
-  }
-
-  .halloween-season .bouquet-web-accent--deep .bouquet-web-spider {
-    top: 61px;
-    left: 43px;
+  .halloween-season .hero-corner-spider {
+    top: 38px;
+    right: 39px;
+    width: 18px;
+    height: 20px;
   }
 
   .halloween-season .hero-corner-web {

@@ -6,6 +6,13 @@ Welcome to the official version history and release log for the **Solyminx Flowe
 
 ## 📜 Version History
 
+### 🏷️ Solyminx Brochure v1.3.0 (November 1 Collection Archive)
+*   **Release Date:** November 3, 2026
+*   **Key Changes:**
+    *   **Seasonal Collection Removed:** Removes the completed November 1 showcase from the public brochure.
+    *   **Archived Products Hidden:** Bouquets marked for November 1 no longer appear in Best Sellers or the regular public collection.
+    *   **Images Preserved:** No bouquet record or image is deleted; archived arrangements remain available inside Solyminx Orders.
+
 ### 🏷️ Solyminx Brochure v1.2.9 (Adaptive Laptop Performance & Responsive Preview)
 *   **Release Date:** October 30, 2026
 *   **Key Changes:**

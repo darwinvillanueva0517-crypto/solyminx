@@ -1,7 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import './App.css';
 import useAdaptivePerformance from './useAdaptivePerformance';
-import NovemberMemorialSection from './november/NovemberMemorialSection';
 import {
   BouquetWebAccent,
   CatalogGlyph,
@@ -232,7 +231,9 @@ function App() {
       }
 
       const dbBouquets = snapshot.docs
-        .filter(d => !d.id.startsWith('_') && d.id !== 'catalog_status' && d.data().name)
+        // November 1 arrangements stay archived in Solyminx Orders, including
+        // their image URLs, but are no longer part of the public brochure.
+        .filter(d => !d.id.startsWith('_') && d.id !== 'catalog_status' && d.data().name && !d.data().isNovemberFeatured)
         .map(doc => {
          const data = doc.data();
          return {
@@ -242,7 +243,6 @@ function App() {
            price: data.price,
            salePrice: data.salePrice || '',
            isBestSeller: data.isBestSeller || false,
-           isNovemberFeatured: data.isNovemberFeatured || false,
            isAvailable: data.isAvailable !== false && !data.isSoldOut,
            image: data.image,
            mainFlowers: data.mainFlowers || [],
@@ -379,15 +379,6 @@ function App() {
     return results.slice(0, 2);
   }, [bouquets]);
 
-  const novemberFlowers = useMemo(
-    () => bouquets.filter(bouquet => bouquet.isNovemberFeatured),
-    [bouquets]
-  );
-  const novemberPreviewFlowers = useMemo(() => {
-    if (novemberFlowers.length > 0) return novemberFlowers;
-    return process.env.NODE_ENV !== 'production' ? bouquets.slice(0, 4) : [];
-  }, [bouquets, novemberFlowers]);
-
   // If Catalog is marked as DOWN by Solyminx Admin, show the Maintenance screen
   if (catalogStatus.isDown) {
     return <CatalogMaintenanceView status={catalogStatus} isHalloweenSeason={isHalloweenSeason} />;
@@ -493,12 +484,6 @@ function App() {
           "Nature spends months perfecting a single bloom — we take those fleeting moments of beauty and wrap them into memories that last a lifetime."
         </p>
       </div>
-
-      <NovemberMemorialSection
-        bouquets={novemberPreviewFlowers}
-        isPreviewSample={novemberFlowers.length === 0 && novemberPreviewFlowers.length > 0}
-        onSelect={setSelectedBouquet}
-      />
 
       {/* ===== BEST SELLERS ===== */}
       {bestSellers.length > 0 && (

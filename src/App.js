@@ -11,6 +11,17 @@ import {
 } from './halloween';
 import { db } from './firebase';
 import { collection, onSnapshot, query, doc } from 'firebase/firestore';
+import InteractiveBouquetModal from './InteractiveBouquetModal';
+
+const INTERACTIVE_BOUQUETS = {
+  'soft thumbelina bouquet 1': process.env.PUBLIC_URL + '/interactive/soft-thumbelina-bouquet-1.json',
+  'soft thumbelina bouquet 2': process.env.PUBLIC_URL + '/interactive/soft-thumbelina-bouquet-2.json',
+  'soft thumbelina bouquet 3': process.env.PUBLIC_URL + '/interactive/soft-thumbelina-bouquet-3.json',
+  'soft thumbelina bouquet 4': process.env.PUBLIC_URL + '/interactive/soft-thumbelina-bouquet-4.json',
+  'soft thumbelina bouquet 5': process.env.PUBLIC_URL + '/interactive/soft-thumbelina-bouquet-5.json',
+  'soft thumbelina bouquet 6': process.env.PUBLIC_URL + '/interactive/soft-thumbelina-bouquet-6.json',
+  'nami bouquet 4': process.env.PUBLIC_URL + '/interactive/nami-bouquet-4.json',
+};
 
 const logo = process.env.PUBLIC_URL + '/1by1 (2) (5).png';
 
@@ -794,7 +805,22 @@ function App() {
 
       {/* ===== IMAGE MODAL ===== */}
       {/* ===== PRODUCT MODAL ===== */}
-      {selectedBouquet && (
+      {selectedBouquet && (() => {
+        const fullTitle = `${selectedBouquet.name || ''} ${selectedBouquet.number || selectedBouquet.computedNumber || ''}`
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+        const interactiveUrl = INTERACTIVE_BOUQUETS[fullTitle];
+        if (interactiveUrl) {
+          return (
+            <InteractiveBouquetModal
+              bouquet={selectedBouquet}
+              dataUrl={interactiveUrl}
+              onClose={() => setSelectedBouquet(null)}
+            />
+          );
+        }
+        return (
         <div className="image-modal-overlay" onClick={() => setSelectedBouquet(null)}>
           <div className="image-modal-container" onClick={(e) => e.stopPropagation()}>
             <button className="image-modal-close" onClick={() => setSelectedBouquet(null)}>✕</button>
@@ -864,7 +890,8 @@ function App() {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

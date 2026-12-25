@@ -1,70 +1,39 @@
-# Getting Started with Create React App
+# Solyminx — Public Floral Catalog & Digital Brochure
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Solyminx** is a responsive digital flower catalog and product brochure web app for a floral business. It showcases curated bouquet collections, best sellers, and seasonal arrangements while syncing with **Solyminx Orders** via Firebase.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Key Features
 
-### `npm start`
+- **Curated Bouquet Showcase:** Browse floral collections, best sellers, and product detail modals with high-resolution imagery.
+- **Firebase-Backed Catalog Sync:** Dynamically loads catalog updates and archived seasonal collections coordinated with [SolyminxOrders](https://github.com/darwinvillanueva0517-crypto/SolyminxOrders).
+- **Adaptive Performance & Low-Spec Device Protection:** Automatically detects low-spec laptops/devices and frame-rate drops to switch heavy hero media and animations into a lightweight rendering mode for smooth scrolling.
+- **Responsive Design:** Tuned across mobile, tablet, compact `1366×768` laptop displays, and desktop viewports.
+- **Automated CI/CD Deployment:** Configured with Firebase Hosting and GitHub Actions workflows, with full version history tracked in [`CHANGELOG.md`](CHANGELOG.md).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- **Frontend:** React 19, JavaScript, CSS
+- **Backend & Hosting:** Firebase (Firestore, Firebase Hosting), GitHub Actions
+- **Testing:** React Testing Library / Jest
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+# Install dependencies
+npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Run development server
+npm start
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Build for production
+npm run build
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# Run tests
+npm test
+```

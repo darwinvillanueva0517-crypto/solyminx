@@ -193,6 +193,7 @@ function App() {
   const [sortOrder, setSortOrder] = useState('default');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBouquet, setSelectedBouquet] = useState(null);
+  const [addOns, setAddOns] = useState([]);
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isLowSlideVisible, setIsLowSlideVisible] = useState(true);
@@ -241,7 +242,7 @@ function App() {
         });
       }
 
-      const dbBouquets = snapshot.docs
+      const allDbDocs = snapshot.docs
         // November 1 arrangements stay archived in Solyminx Orders, including
         // their image URLs, but are no longer part of the public brochure.
         .filter(d => !d.id.startsWith('_') && d.id !== 'catalog_status' && d.data().name && !d.data().isNovemberFeatured)
@@ -253,6 +254,8 @@ function App() {
            number: data.number || '',
            price: data.price,
            salePrice: data.salePrice || '',
+           description: data.description || '',
+           isAddOn: !!data.isAddOn,
            isBestSeller: data.isBestSeller || false,
            isAvailable: data.isAvailable !== false && !data.isSoldOut,
            image: data.image,
@@ -262,11 +265,17 @@ function App() {
            createdAt: data.createdAt || '',
          };
       });
+
+      const dbBouquets = allDbDocs.filter(item => !item.isAddOn);
+      const dbAddOns = allDbDocs.filter(item => item.isAddOn);
+
       // Sort by position first, then by createdAt as fallback
-      dbBouquets.sort((a, b) => {
+      const sortCatalogItems = (a, b) => {
         if (a.position !== b.position) return a.position - b.position;
         return a.createdAt > b.createdAt ? -1 : 1;
-      });
+      };
+      dbBouquets.sort(sortCatalogItems);
+      dbAddOns.sort(sortCatalogItems);
 
       // Compute dynamic variant numbers for items without an explicit number
       const nameCounts = {};
@@ -277,6 +286,7 @@ function App() {
       });
 
       setBouquets([...dbBouquets, ...hardcodedBouquets]);
+      setAddOns(dbAddOns);
     });
     return () => unsub();
   }, []);
@@ -718,7 +728,80 @@ function App() {
         </div>
       </section>
 
+      {/* ===== AVAILABLE ADD-ONS ===== */}
+      <section className="addons-section" id="addons">
+        <div className="section-header reveal">
+          <span className="section-label">Sweet Extras</span>
+          <h2 className="section-title">Available <em>Add-ons</em></h2>
+          <p className="addons-subtitle">
+            Pair your bouquet with chocolates, a cuddly teddy bear, cake, or an elegant gift paper bag.
+          </p>
+          <div className="section-underline" aria-hidden="true">
+            <span>🎁</span>
+          </div>
+        </div>
 
+        {addOns.length > 0 ? (
+          <div className="products-grid addons-grid">
+            {addOns.map((addon) => (
+              <div
+                key={addon.id}
+                className={`product-card addon-card ${!addon.isAvailable ? 'is-unavailable' : ''}`}
+                onClick={() => setSelectedBouquet(addon)}
+                style={{ cursor: 'pointer' }}
+              >
+                <div className="product-image-wrap">
+                  {!addon.isAvailable && (
+                    <div className="product-card-blocking-banner">🚫 NOT AVAILABLE</div>
+                  )}
+                  <img
+                    src={addon.image}
+                    alt={addon.name}
+                    className="product-image"
+                    loading="lazy"
+                    style={{ filter: !addon.isAvailable ? 'grayscale(45%) brightness(0.72)' : 'none' }}
+                  />
+                </div>
+                <div className="product-info">
+                  <div className="product-title-row">
+                    <h3 className="product-name">
+                      {addon.name}
+                      {addon.number && <span className="product-variant-tag"> · {addon.number}</span>}
+                    </h3>
+                  </div>
+                  {addon.description && (
+                    <p className="addon-card-desc">{addon.description}</p>
+                  )}
+                  <div className="product-price-pillar">
+                    {addon.salePrice ? (
+                      <>
+                        <span className="price-pillar-original">{addon.price}</span>
+                        <span className="price-pillar-sale">{addon.salePrice}</span>
+                      </>
+                    ) : addon.price}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="addons-starter-grid">
+            {[
+              { icon: '🍫', name: 'Chocolates', note: 'Ferrero Rocher & assorted sweet treats' },
+              { icon: '🧸', name: 'Teddy Bear', note: 'Cute plush bear to pair with any bouquet' },
+              { icon: '🎂', name: 'Cake', note: 'Bento & celebration cakes on request' },
+              { icon: '🛍️', name: 'Paper Bag', note: 'Gift-ready carrier bag for easy gifting' }
+            ].map((item) => (
+              <div key={item.name} className="addon-starter-card">
+                <div className="addon-starter-icon" aria-hidden="true">{item.icon}</div>
+                <h3 className="addon-starter-name">{item.name}</h3>
+                <p className="addon-starter-note">{item.note}</p>
+                <span className="addon-starter-pill">Available Add-on</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* ===== FEATURES ===== */}
       <section className="features-section" id="why-us">
@@ -775,6 +858,7 @@ function App() {
             <ul>
               <li><a href="#hero">Home</a></li>
               <li><a href="#collection">Our Collection</a></li>
+              <li><a href="#addons">Available Add-ons</a></li>
               <li><a href="#why-us">Why Choose Us</a></li>
             </ul>
           </div>

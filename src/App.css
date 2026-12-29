@@ -2382,8 +2382,11 @@
 /* Solyminx Logo Wrap & Halo */
 .maintenance-logo-wrap {
   position: relative;
-  display: inline-block;
-  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto 20px;
 }
 
 .maintenance-logo-halo {

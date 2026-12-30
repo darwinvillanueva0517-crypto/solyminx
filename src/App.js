@@ -404,15 +404,19 @@ function App() {
   const isLocalPreview =
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const isAdminPreview =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('preview_key') === 'solyminx-admin-preview';
+  const canBypassMaintenance = isLocalPreview || isAdminPreview;
 
-  // If Catalog is marked as DOWN by Solyminx Admin, show the Maintenance screen (except on localhost preview)
-  if (catalogStatus.isDown && !isLocalPreview) {
+  // If Catalog is marked as DOWN by Solyminx Admin, show the Maintenance screen (except on localhost/admin preview)
+  if (catalogStatus.isDown && !canBypassMaintenance) {
     return <CatalogMaintenanceView status={catalogStatus} isHalloweenSeason={isHalloweenSeason} />;
   }
 
   return (
     <div className={`brochure${isHalloweenSeason ? ' halloween-season' : ''}${isLowPerformance ? ' low-performance-mode' : ''}`}>
-      {catalogStatus.isDown && isLocalPreview && (
+      {catalogStatus.isDown && canBypassMaintenance && (
         <div
           style={{
             position: 'fixed',
@@ -431,7 +435,7 @@ function App() {
             pointerEvents: 'none'
           }}
         >
-          Local Preview Mode · Live site is still DOWN
+          {isAdminPreview && !isLocalPreview ? 'Admin Preview Mode' : 'Local Preview Mode'} · Live site is still DOWN
         </div>
       )}
       {/* Floating seasonal decoration */}

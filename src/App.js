@@ -603,88 +603,13 @@ function App() {
       <section className="products-section" id="collection">
         {/* ===== ORIGINAL BOUQUET SIZE GUIDE (SMALL / MEDIUM / LARGE) ===== */}
         <div className="size-guide-banner reveal" id="size-guide">
-          <div className="size-guide-card-sml">
-            <div className="size-guide-header">
-              <span className="section-label">Sizes Available</span>
-              <h2 className="section-title">Bouquet <em>Size Guide</em></h2>
-              <p className="size-guide-subtitle">Small • Medium • Large</p>
-            </div>
-            <div className="sg-grid">
-              {[
-                { key: 'Small', label: 'Small', desc: 'Sweet & compact', scale: 0.72, top: '43%', left: '41%' },
-                { key: 'Medium', label: 'Medium', desc: 'Classic full look', scale: 0.98, top: '41%', left: '39%' },
-                { key: 'Large', label: 'Large', desc: 'Statement bouquet', scale: 1.24, top: '39%', left: '38%' }
-              ].map((item) => (
-                <div key={item.key} className="sg-item">
-                  <div className="sg-figure-box">
-                    <svg
-                      viewBox="0 0 180 340"
-                      className="sg-silhouette"
-                      role="img"
-                      aria-label={`${item.label} bouquet size silhouette`}
-                    >
-                      {/* Head & soft hair */}
-                      <circle cx="90" cy="40" r="20" />
-                      <path d="M68 42 C68 18, 112 18, 112 42 L117 76 C110 80, 102 76, 100 66 L80 66 C78 76, 70 80, 63 76 Z" />
-                      {/* Neck */}
-                      <rect x="82" y="59" width="16" height="16" rx="6" />
-                      {/* Torso */}
-                      <path d="M60 79 C67 74, 113 74, 120 79 L126 116 C128 128, 124 142, 119 156 L112 174 L117 216 C118 223, 115 228, 110 230 L70 230 C65 228, 62 223, 63 216 L68 174 L61 156 C56 142, 52 128, 54 116 Z" />
-                      {/* Left arm */}
-                      <path d="M58 84 L48 134 C46 144, 52 152, 62 150 L74 148 L72 135 L61 136 L68 96 Z" />
-                      {/* Right arm */}
-                      <path d="M122 84 L132 134 C134 146, 128 164, 124 176 C122 182, 115 180, 116 172 L120 140 L112 96 Z" />
-                      {/* Legs */}
-                      <path d="M72 226 L88 226 L86 318 C86 325, 81 329, 76 329 C71 329, 68 325, 68 318 Z" />
-                      <path d="M92 226 L108 226 L112 318 C112 325, 109 329, 104 329 C99 329, 94 325, 94 318 Z" />
-                      {/* Soft ground shadow */}
-                      <ellipse cx="90" cy="332" rx="40" ry="5" className="sg-shadow" />
-                    </svg>
-                    <svg
-                      viewBox="0 0 120 140"
-                      className="sg-bouquet-svg"
-                      style={{
-                        top: item.top,
-                        left: item.left,
-                        transform: `translate(-50%, -50%) rotate(-12deg) scale(${item.scale})`
-                      }}
-                      aria-hidden="true"
-                    >
-                      {/* Outer Korean wrapping paper */}
-                      <path d="M18 36 L60 12 L102 36 L78 96 L60 100 L42 96 Z" fill="#f9e3e8" stroke="#e5b8c3" strokeWidth="2" />
-                      <path d="M32 30 L60 10 L88 30 L72 94 L48 94 Z" fill="#fff5f7" stroke="#ecd0d7" strokeWidth="1.5" />
-                      {/* Wrapper bottom flare */}
-                      <path d="M46 94 L30 132 L60 124 L90 132 L74 94 Z" fill="#f9e3e8" stroke="#e5b8c3" strokeWidth="2" />
-                      {/* Greenery leaves */}
-                      <ellipse cx="38" cy="40" rx="10" ry="18" transform="rotate(-32 38 40)" fill="#9cb59a" />
-                      <ellipse cx="82" cy="40" rx="10" ry="18" transform="rotate(32 82 40)" fill="#9cb59a" />
-                      <ellipse cx="60" cy="26" rx="9" ry="14" fill="#a8c2a6" />
-                      {/* Soft pastel blooms */}
-                      <circle cx="44" cy="52" r="14" fill="#f3a6b8" />
-                      <circle cx="76" cy="52" r="14" fill="#f6b9c7" />
-                      <circle cx="60" cy="42" r="15" fill="#e98aa2" />
-                      <circle cx="51" cy="67" r="12" fill="#f8cbd6" />
-                      <circle cx="69" cy="67" r="12" fill="#f29cb1" />
-                      <circle cx="60" cy="58" r="11" fill="#fff0f3" />
-                      <circle cx="60" cy="58" r="5" fill="#e6a9b8" />
-                      {/* Baby's breath dots */}
-                      <circle cx="32" cy="58" r="3" fill="#fff" />
-                      <circle cx="88" cy="58" r="3" fill="#fff" />
-                      <circle cx="50" cy="28" r="2.8" fill="#fff" />
-                      <circle cx="70" cy="28" r="2.8" fill="#fff" />
-                      {/* Satin ribbon bow */}
-                      <path d="M46 94 C34 86, 32 104, 48 99 L60 95 Z" fill="#c96b82" />
-                      <path d="M74 94 C86 86, 88 104, 72 99 L60 95 Z" fill="#c96b82" />
-                      <path d="M58 96 L48 118 L55 116 L60 100 Z" fill="#b85a72" />
-                      <path d="M62 96 L72 118 L65 116 L60 100 Z" fill="#b85a72" />
-                      <circle cx="60" cy="95" r="5.5" fill="#a84961" />
-                    </svg>
-                  </div>
-                  <div className="sg-label">{item.label}</div>
-                  <div className="sg-desc">{item.desc}</div>
-                </div>
-              ))}
-            </div>
+          <div className="size-guide-card">
+            <img
+              src={process.env.PUBLIC_URL + '/size-guide-sml.jpg'}
+              alt="Solyminx Bouquet Size Guide: Small, Medium, and Large"
+              className="size-guide-img"
+              loading="lazy"
+            />
           </div>
         </div>
 
